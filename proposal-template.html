@@ -53,7 +53,19 @@ h1 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); 
 .tier-bonus { font-size: 13px; color: color-mix(in srgb, var(--color-text) 62%, transparent); margin: 0; }
 .tier-bonus strong { color: var(--color-text); font-weight: 500; }
 .tier .btn { margin-top: var(--half); }
+.client-media { width: 100%; aspect-ratio: 21/9; border-radius: var(--radius-md); overflow: hidden; margin: 0 0 calc(1.5 * var(--leading)); box-shadow: var(--shadow-md); }
+.mini-method { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--half); padding-bottom: calc(2 * var(--leading)); }
+.mini-method .step { display: flex; flex-direction: column; gap: 6px; }
+.mini-method .step .num { font-family: var(--font-heading); color: var(--color-accent-300); font-size: 13px; }
+.mini-method .step p { margin: 0; font-size: 13.5px; line-height: 1.4; color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.mini-testimonials { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--half); padding-bottom: calc(2.5 * var(--leading)); }
+.mini-testimonials .t { background: var(--color-neutral-800); border: 1px solid var(--color-neutral-700); border-radius: var(--radius-md); padding: var(--half) var(--leading); box-shadow: var(--shadow-sm); }
+.mini-testimonials .t .stars { color: var(--color-accent-300); font-size: 12px; letter-spacing: 2px; }
+.mini-testimonials .t q { display: block; font-size: 14px; line-height: 1.45; margin: 6px 0; color: var(--color-text); }
+.mini-testimonials .t .who { font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 60%, transparent); }
+@media (max-width: 900px) { .mini-method { grid-template-columns: 1fr 1fr; } .mini-testimonials { grid-template-columns: 1fr; } }
 .note { font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent); padding-bottom: calc(3 * var(--leading)); max-width: 62ch; }
+@media (max-width: 640px) { .client-media { aspect-ratio: 4/3; } }
 @media (max-width: 900px) { .tiers { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -69,7 +81,17 @@ h1 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); 
     <h1>A plan built for [Client Name].</h1>
     <p class="for-client">Prepared for [Client Name] — [Restaurant / Yacht / Hotel], [City, Country]</p>
   </header>
+  <div class="client-media reveal">
+    <image-slot id="client-photo" shape="rect" role="img" aria-label="Client venue photo or video"></image-slot>
+  </div>
   <p class="intro">We don't believe in one-size-fits-all. Below are the tailored execution tiers designed for your current stage and goals — choose the level of scale you're ready for. This link is private and shared only with you.</p>
+
+  <div class="mini-method">
+    <div class="step reveal"><span class="num">01</span><p>We film your place — drone, video and photos, cinematic quality.</p></div>
+    <div class="step reveal"><span class="num">02</span><p>We build your visual identity and online presence with that footage.</p></div>
+    <div class="step reveal"><span class="num">03</span><p>We run targeted ads to tourists planning or already at your destination.</p></div>
+    <div class="step reveal"><span class="num">04</span><p>You get more direct bookings — with a simple monthly report.</p></div>
+  </div>
 
   <div class="tiers">
     <div class="tier reveal">
@@ -112,6 +134,19 @@ h1 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); 
       <p class="tier-price">$1,000</p>
       <p class="tier-bonus"><strong>Bonus (free):</strong> full AI assistant integration for customer inquiries.</p>
       <button type="button" class="btn btn-ghost btn-block">Choose Diamond</button>
+    </div>
+  </div>
+
+  <div class="mini-testimonials">
+    <div class="t reveal">
+      <span class="stars">★★★★★</span>
+      <q>The 4K clips and ads brought us clients directly to our WhatsApp before they even flew in. Our calendar has never been this full.</q>
+      <p class="who">Capt. Marc Thibault — SXM Charters, St. Martin</p>
+    </div>
+    <div class="t reveal">
+      <span class="stars">★★★★★</span>
+      <q>Tuesdays used to be dead for us, but the drone shots and cocktail clips brought in a huge crowd. They put people through the door.</q>
+      <p class="who">Tiago Silva — Puro Beach Lounge, Algarve</p>
     </div>
   </div>
 
