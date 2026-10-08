@@ -329,7 +329,7 @@ button.btn{display:inline-block}
     var atual=document.querySelector('.canvas.on'); if(!atual) return;
     var larg=atual.offsetWidth, alt=atual.offsetHeight;
     var disp=vit.parentNode.clientWidth-32; if(disp<200) disp=window.innerWidth-32;
-    var s=Math.min(1,disp/larg);
+    var s=Math.max(.25,Math.min(1,disp/larg));
     atual.style.transform='scale('+s+')';
     vit.style.height=(alt*s)+'px';
     vit.style.width=(larg*s)+'px';
