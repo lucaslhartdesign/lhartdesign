@@ -1,5 +1,6 @@
 /* Dicionário da seção "Pedido na mesa" (página Delivery). Cada linha: ["português", "inglês", "espanhol"] */
 LH.html({
+  'd.hosp': { pt: 'O mesmo sistema, <em>no quarto e a bordo</em>', en: 'The same system, <em>in the room and on board</em>', es: 'El mismo sistema, <em>en la habitación y a bordo</em>' },
   'd.mesaganha': { pt: 'O que o restaurante <em>ganha</em>', en: 'What the restaurant <em>gains</em>', es: 'Lo que el restaurante <em>gana</em>' },
   'd.mesaentrar': { pt: 'Para <em>entrar no ar</em>', en: 'To <em>go live</em>', es: 'Para <em>salir al aire</em>' },
   'd.mesa': {
@@ -83,5 +84,13 @@ LH.add([
   ['Mais pedidos por mesa, menos trabalho para a equipe e nenhum erro de anotação, com o mesmo cardápio online que você já usa.', 'More orders per table, less work for your team and no order-taking mistakes, with the same online menu you already use.', 'Más pedidos por mesa, menos trabajo para el equipo y ningún error de anotación, con el mismo menú online que ya usas.'],
   ['Turista pede sozinho', 'Tourists order on their own', 'El turista pide solo'],
   ['O cardápio abre em português, inglês e espanhol, e o turista pede sem precisar de ajuda.', 'The menu opens in Portuguese, English and Spanish, so tourists order without needing help.', 'El menú abre en portugués, inglés y español, y el turista pide sin necesitar ayuda.'],
-  ['Quer vender mais em cada mesa?', 'Want to sell more at every table?', '¿Quieres vender más en cada mesa?']
+  ['Quer vender mais em cada mesa?', 'Want to sell more at every table?', '¿Quieres vender más en cada mesa?'],
+  ["Hotéis e barcos", "Hotels and boats", "Hoteles y barcos"],
+  ["No hotel, o hóspede pede comida, toalhas e passeios pelo QR Code do quarto, e tudo entra na conta. No barco, o passageiro pede bebida, petisco e o vídeo com drone sem sair da mesa. Menos ligação para a recepção e mais venda por hóspede.", "At a hotel, guests order food, towels and tours from the QR code in their room, and it all goes on the bill. On a boat, passengers order drinks, snacks and a drone video without leaving their table. Fewer calls to the front desk and more sales per guest.", "En el hotel, el huésped pide comida, toallas y paseos con el código QR de la habitación, y todo se carga a la cuenta. En el barco, el pasajero pide bebidas, picadas y el video con dron sin dejar su mesa. Menos llamadas a recepción y más ventas por huésped."],
+  ["Hotel e pousada", "Hotels and guest houses", "Hotel y posada"],
+  ["Room service, governança, passeios e transfer pelo celular, com a conta do quarto paga no check-out.", "Room service, housekeeping, tours and transfers by phone, with the room bill paid at check-out.", "Room service, limpieza, paseos y traslados por el celular, con la cuenta de la habitación pagada al salir."],
+  ["Ver a demo do hotel", "See the hotel demo", "Ver la demo del hotel"],
+  ["Barco e passeio", "Boats and tours", "Barco y paseo"],
+  ["Bar, petiscos e extras como vídeo com drone e mergulho, com comanda por mesa e Pix antes de desembarcar.", "Bar, snacks and extras like drone video and diving, with a tab per table paid before getting off the boat.", "Bar, picadas y extras como video con dron y buceo, con cuenta por mesa pagada antes de desembarcar."],
+  ["Ver a demo do barco", "See the boat demo", "Ver la demo del barco"]
 ]);
