@@ -5,7 +5,7 @@
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hospeda.css?v=2">
+<link rel="stylesheet" href="hospeda.css?v=4">
 <style>
 :root{
   --page:#03161f;--pcard:#082636;--pink:#e8f5f7;--pmu:#8fb5c0;--pline:#15465b;
@@ -16,16 +16,17 @@
   --covpat:radial-gradient(ellipse 22px 9px at 50% 100%,transparent 66%,#ffffff40 70% 78%,transparent 82%) 0 0/36px 16px;
   --kbg:#052230;--c0:#ffcf3f;--c1:#29c3b4;--c2:#5aa7ff;--c3:#5ddc8c;
 }
-.demo h1,.cover h2,.h3,.sheet h4,.kh .t b,.ko .u b{font-weight:700;letter-spacing:.01em}
+.demo h1,.cover h2,.h3,.sheet h4,.kh .t b,.ko .u b,.intro h3,.cl b,.cth b{font-weight:700;letter-spacing:.01em}
 .cover h2{font-size:31px}
 .ko .ac{color:#04222e}
 .route div::before{background:#0b4560}
+.act:first-child .e{background:#04222e26}
 </style>
 </head><body>
 <header class="demo">
-  <div><h1>Catamarã Aurora: pedido a bordo, sem sair do lugar</h1>
-  <p>Cada mesa do barco tem um QR Code. O passageiro pede bebida, petisco e o vídeo com drone do passeio pelo celular, e a tripulação recebe na hora. Barco fictício: nada é cobrado.</p></div>
-  <div class="dbt"><a href="../mesa.html#hospedagem">← Voltar</a><a href="hotel-quarto.html">Ver a demo do hotel</a><a class="main" id="wa" href="#">Quero no meu barco</a><div id="langsw"></div></div>
+  <div><h1><span class="pn">Catamarã Aurora</span>: <span>pedido a bordo, sem sair do lugar</span></h1>
+  <p>Cada mesa do barco tem um QR Code. O passageiro pede bebida e petisco, reserva horário de mergulho ou o próximo passeio e fala com a tripulação pelo celular. Demonstração: nada é cobrado.</p></div>
+  <div class="dbt"><a id="volta" href="../mesa.html#hospedagem">← Voltar</a><a href="hotel-quarto.html">Ver a demo do hotel</a><a class="main" id="wa" href="#">Quero no meu barco</a><div id="langsw"></div></div>
 </header>
 <main class="stage">
   <section class="col" id="col-g" aria-label="Celular do passageiro">
@@ -33,24 +34,29 @@
     <div class="dev"><div class="sb"><span class="clk">9:41</span><span>4G</span></div>
       <div class="sc" id="g-sc"></div><div id="g-toast"></div>
       <button class="cbar" id="g-cbar" hidden></button>
+      <form class="comp" id="g-comp" data-gform hidden><input class="in" id="g-in" placeholder="Escreva sua mensagem" autocomplete="off"><button class="send" aria-label="Enviar">➤</button></form>
       <div class="tabs" id="g-tabs" role="tablist"></div><div id="g-sheet"></div></div>
   </section>
   <section class="col" id="col-k" aria-label="Painel da tripulação">
     <div class="lb"><i></i><span>Painel da tripulação: bar, cozinha e passeios</span></div>
-    <div class="dev tab"><div class="kh"><div class="t"><b>Catamarã Aurora</b><small>Painel da tripulação</small></div><div class="kc" id="k-cnt"></div></div>
-      <div class="kf" id="k-f"></div><div class="kb" id="k-b"></div></div>
+    <div class="dev tab"><div class="kh"><div class="t"><b class="pn">Catamarã Aurora</b><small>Painel da tripulação</small></div><div class="seg" id="k-seg"></div><div class="kc" id="k-cnt"></div></div>
+      <div class="kf" id="k-f"></div><div class="kb" id="k-b"></div><div class="kconv" id="k-c" hidden></div></div>
   </section>
 </main>
-<nav class="mt"><button id="mt-g" type="button">Passageiro</button><button id="mt-k" type="button">Tripulação <span class="dot"></span></button></nav>
+<nav class="mt"><button id="mt-g" type="button">Passageiro <span class="dot"></span></button><button id="mt-k" type="button">Tripulação <span class="dot"></span></button></nav>
 
 <script src="../i18n-pages.js"></script>
-<script src="../i18n-hospeda.js?v=4"></script>
+<script src="../i18n-hospeda.js?v=6"></script>
 <script>
 window.HOSP = {
   titulo: { pt: 'Catamarã Aurora: pedido a bordo | Lhart Design', en: 'Catamaran Aurora: on-board ordering | Lhart Design', es: 'Catamarán Aurora: pedido a bordo | Lhart Design' },
-  nome: 'Catamarã Aurora', sub: 'Passeio pelas ilhas', hospede: 'Mariana', unidade: 'Mesa 3', fobIco: '⚓',
+  nome: 'Catamarã Aurora', sub: 'Passeio pelas ilhas', hospede: 'Mariana', unidade: 'Mesa 3', fobIco: '⚓', icoPedir: '🍹',
   rota: [{ h: '10h', n: 'Marina' }, { h: '11h30', n: 'Ilha do Mel' }, { h: '13h', n: 'Piscina natural' }, { h: '16h', n: 'Retorno' }], rotaAgora: 1,
-  tabNome: ['Pedir', 'Ajuda', 'Extras', 'Comanda'], tabIco: ['🍹', '🙋', '🚁', '🧾'],
+  introTit: 'Bem-vinda a bordo! Como podemos ajudar?',
+  introPedir: 'Bebidas e petiscos entregues na sua mesa',
+  introReservar: 'Mergulho, vídeo com drone e o próximo passeio',
+  pedirIntro: 'Entregamos na sua mesa durante todo o passeio.',
+  infoTit: 'Informações do passeio',
   cats: [
     { id: 'bar', nome: 'Bar', setor: 'bar', itens: [
       { id: 'b1', nome: 'Caipirinha', e: '🍹', p: [30, 6] },
@@ -65,31 +71,46 @@ window.HOSP = {
     { id: 'almoco', nome: 'Almoço na ilha', setor: 'cozinha', itens: [
       { id: 'b9', nome: 'Peixe grelhado com arroz e salada', desc: 'Servido na parada da Ilha do Mel', e: '🐠', p: [68, 14] } ] }
   ],
-  servIntro: 'Precisa de alguma coisa? Toque e um tripulante vem até a sua mesa.',
+  servIntro: 'Toque no que precisa e um tripulante vem até a sua mesa.',
   servicos: [
     { id: 's1', nome: 'Gelo', e: '🧊', setor: 'bar' },
     { id: 's2', nome: 'Toalha', e: '🏖️', setor: 'trip' },
     { id: 's3', nome: 'Protetor solar', e: '🧴', setor: 'trip' },
-    { id: 's4', nome: 'Máscara de snorkel', e: '🤿', setor: 'trip', opcoes: ['1', '2', '3', '4'] },
-    { id: 's5', nome: 'Falar com a tripulação', e: '🙋', setor: 'trip' },
-    { id: 's6', nome: 'Enjoo', desc: 'Um tripulante leva água e remédio', e: '💊', setor: 'trip' }
+    { id: 's4', nome: 'Máscara de snorkel', e: '🤿', setor: 'trip', rotulo: 'Quantas', opcoes: ['1', '2', '3', '4'] },
+    { id: 's6', nome: 'Enjoo', desc: 'Um tripulante leva água e remédio', e: '💊', setor: 'trip' },
+    { id: 's7', nome: 'Colete infantil', e: '🦺', setor: 'trip' }
   ],
-  expIntro: 'Leve o passeio para casa. Peça aqui e a equipe faz durante as paradas.',
+  expIntro: 'Escolha o horário. A tripulação confirma em poucos minutos.',
   expNota: 'A tripulação confirma e o valor entra na comanda da mesa.',
+  expNotaGratis: 'A tripulação confirma pelo app.',
   exps: [
-    { id: 'e1', nome: 'Vídeo do passeio com drone', desc: 'Imagens aéreas do barco e do seu grupo, entregues no seu WhatsApp', quando: 'Nas paradas', e: '🚁', p: [250, 50], rotuloHorario: 'Onde gravar', horarios: ['Ilha do Mel', 'Piscina natural'], setor: 'passeios' },
-    { id: 'e2', nome: 'Fotos profissionais do grupo', desc: '30 fotos editadas, entregues no mesmo dia', quando: 'Durante o passeio', e: '📸', p: [150, 30], rotuloHorario: 'Onde fotografar', horarios: ['Ilha do Mel', 'Piscina natural', 'No barco'], setor: 'passeios' },
-    { id: 'e3', nome: 'Mergulho com cilindro', desc: 'Com instrutor, 30 minutos', quando: 'Na piscina natural', e: '🐠', p: [220, 44], porPessoa: true, max: 6, horarios: ['Piscina natural, 13h'], setor: 'passeios' }
+    { id: 'e3', nome: 'Mergulho com cilindro', desc: 'Com instrutor, 30 minutos', quando: 'Na piscina natural', e: '🤿', p: [220, 44], porPessoa: true, max: 6, pessIni: 1,
+      dias: ['Hoje'], horas: ['13:00', '13:30', '14:00', '14:30'], lotado: ['0|13:00'], setor: 'passeios' },
+    { id: 'e1', nome: 'Vídeo do passeio com drone', desc: 'Imagens aéreas do barco e do seu grupo, entregues no seu WhatsApp', quando: 'Nas paradas', e: '🚁', p: [250, 50], rotulo: 'Onde gravar', horarios: ['Ilha do Mel', 'Piscina natural'], setor: 'passeios' },
+    { id: 'e2', nome: 'Fotos profissionais do grupo', desc: '30 fotos editadas, entregues no mesmo dia', quando: 'Durante o passeio', e: '📸', p: [150, 30], rotulo: 'Onde fotografar', horarios: ['Ilha do Mel', 'Piscina natural', 'No barco'], setor: 'passeios' },
+    { id: 'e4', nome: 'Reservar o próximo passeio', desc: 'Para você voltar ou indicar a amigos, com 10% de desconto', quando: 'Saídas às 10h', e: '⛵', p: [162, 32], porPessoa: true, max: 12,
+      dias: ['Amanhã', 'Sábado', 'Domingo'], horas: ['10:00', '14:00'], lotado: ['1|10:00'], setor: 'passeios' },
+    { id: 'e5', nome: 'Passeio privativo ao pôr do sol', desc: 'O barco só para o seu grupo, até 20 pessoas', quando: 'Saída às 17h', e: '🌅', p: [2400, 480],
+      dias: ['Amanhã', 'Sábado', 'Domingo'], horas: ['17:00'], lotado: ['1|17:00'], setor: 'passeios' }
+  ],
+  chatNome: 'Falar com a tripulação', chatQuem: 'Tripulação', chatIco: '⚓',
+  chatBoasVindas: 'Olá, Mariana! Bem-vinda a bordo. Qualquer coisa, é só escrever aqui.',
+  chatSugestoes: ['Que horas voltamos para a marina?', 'Tem colete infantil?', 'Posso levar comida de fora?'],
+  chatRespostas: ['Claro! Já vou até a sua mesa.', 'Voltamos à marina às 16h.', 'Temos sim, já levo até a sua mesa.', 'Pode sim, só não trazemos vidro a bordo.'],
+  dicaChat: 'Na demonstração, responda pelo painel da tripulação, na aba Conversas.',
+  chatSeed: [
+    { unidade: 'Mesa 5', unread: 1, msgs: [['g', 'Dá para ficar mais tempo na piscina natural?', 2]] },
+    { unidade: 'Mesa 1', msgs: [['g', 'Tem colete infantil?', 18], ['eq', 'Temos sim, já levo até a sua mesa.', 17]] }
   ],
   info: [
     { t: 'Coletes', v: 'Embaixo dos bancos' }, { t: 'Banheiro', v: 'Na popa, à direita' },
     { t: 'Volta à marina', v: 'Às 16h' }, { t: 'Emergência', v: 'Qualquer tripulante de azul' }
   ],
-  contaTitulo: 'Comanda da mesa',
+  contaAba: 'Comanda', contaTitulo: 'Comanda da mesa',
   contaNota: 'Tudo entra na comanda da mesa. Pague por Pix antes de desembarcar.',
   pagar: ['Na comanda', 'Pix agora'], pagarAgora: true,
   notaPh: 'Ex.: com pouco gelo',
-  setores: [['bar', 'Bar'], ['cozinha', 'Cozinha'], ['trip', 'Tripulação'], ['passeios', 'Fotos e mergulho']],
+  setores: [['bar', 'Bar'], ['cozinha', 'Cozinha'], ['trip', 'Tripulação'], ['passeios', 'Reservas e extras']],
   dicaPedido: 'Na demonstração, avance o pedido no painel da tripulação.',
   dicaExp: 'Na demonstração, confirme o pedido no painel da tripulação.',
   avisos: {
@@ -97,21 +118,22 @@ window.HOSP = {
     servico: ['A tripulação recebeu o seu pedido.', 'Um tripulante está indo até a sua mesa.', 'Pronto! Pedido atendido.'],
     exp: ['Confirmado. O valor entrou na comanda da mesa.']
   },
+  avisoReservaGratis: 'Reserva confirmada. Esperamos você!',
   simular: '+ Pedido de outra mesa',
   seed: [
     { tipo: 'pedido', unidade: 'Mesa 5', setor: 'bar', itens: [{ n: 'Cerveja long neck', q: 4 }], pag: 'Na comanda', min: 8, status: 2 },
     { tipo: 'pedido', unidade: 'Mesa 2', setor: 'cozinha', itens: [{ n: 'Batata frita', q: 1 }, { n: 'Isca de peixe', q: 1 }], pag: 'Na comanda', min: 5, status: 1 },
     { tipo: 'servico', unidade: 'Mesa 1', setor: 'bar', itens: [{ n: 'Gelo' }], min: 1, status: 0 },
-    { tipo: 'exp', unidade: 'Mesa 7', setor: 'passeios', itens: [{ n: 'Vídeo do passeio com drone', det: 'Piscina natural' }], pag: 'Na comanda', min: 11, status: 0 }
+    { tipo: 'exp', unidade: 'Mesa 7', setor: 'passeios', itens: [{ n: 'Mergulho com cilindro', det: ['Hoje', '13:30'] }], nota: '2 pessoas', pag: 'Na comanda', min: 11, status: 0 }
   ],
   simulados: [
     { tipo: 'pedido', unidade: 'Mesa 6', setor: 'bar', itens: [{ n: 'Caipirinha', q: 3 }], pag: 'Na comanda' },
     { tipo: 'servico', unidade: 'Mesa 4', setor: 'trip', itens: [{ n: 'Máscara de snorkel', det: '2' }] },
     { tipo: 'pedido', unidade: 'Mesa 8', setor: 'cozinha', itens: [{ n: 'Camarão alho e óleo', q: 1 }], nota: 'Sem pimenta', pag: 'Pix agora' },
-    { tipo: 'servico', unidade: 'Mesa 2', setor: 'trip', itens: [{ n: 'Protetor solar' }] }
+    { tipo: 'exp', unidade: 'Mesa 2', setor: 'passeios', itens: [{ n: 'Vídeo do passeio com drone', det: 'Piscina natural' }], pag: 'Na comanda' }
   ],
   waMsg: 'Oi! Vi a demo de pedido a bordo do barco e quero no meu barco.'
 };
 </script>
-<script src="hospeda.js?v=4"></script>
+<script src="hospeda.js?v=6"></script>
 </body></html>

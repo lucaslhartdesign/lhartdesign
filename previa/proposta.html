@@ -269,6 +269,33 @@ h2 em{font-style:normal;color:var(--ac)}
       btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
+  // 30/11/2026, o Lucas: "coloca para o programa mandar isso junto com a proposta".
+  // Hotel/pousada ou barco/passeio (pelo tipo do negócio que o SniperLeads manda em `s`,
+  // ou pelo campo `h` = 'hotel' | 'barco'): a proposta mostra a demo do app para hóspedes,
+  // com o nome do cliente (n) e o caminho de volta para esta proposta (p).
+  var HOSPD = {
+    hotel: { re: /hotel|pousada|hostel|resort|guest ?house|\binn\b|villa|lodge|b&b|bed and breakfast|hospedagem|hostal|posada|alojamiento|chal[eé]/i,
+      pag: 'hotel-quarto.html', ico: '🛎️',
+      pt: { t: 'À parte: o <em>app para os hóspedes</em> de vocês', s: 'Além dos planos, fazemos o app do hotel: o hóspede lê o QR Code do quarto e pede comida, toalhas e transfer, reserva restaurante, spa e passeios e fala com a recepção pelo celular. Tudo cai no painel da equipe e entra na conta do quarto. É contratado à parte, conforme o que vocês precisarem.', m: 'Oi Lucas! Vi a proposta do {n} e quero saber do app para os hóspedes.' },
+      en: { t: 'Add-on: your own <em>guest app</em>', s: "Besides the plans, we build your hotel's guest app: guests scan the QR code in their room to order food, towels and transfers, book the restaurant, spa and tours, and chat with the front desk from their phone. Everything reaches your team dashboard and goes on the room bill. It's a separate add-on, sized to what you need.", m: 'Hi Lucas! I saw the proposal for {n} and I want to know about the guest app.' },
+      es: { t: 'Aparte: la <em>app para los huéspedes</em> de ustedes', s: 'Además de los planes, hacemos la app del hotel: el huésped escanea el código QR de la habitación y pide comida, toallas y traslados, reserva restaurante, spa y paseos y habla con recepción desde el celular. Todo llega al panel del equipo y se carga a la cuenta de la habitación. Se contrata aparte, según lo que necesiten.', m: '¡Hola Lucas! Vi la propuesta de {n} y quiero saber de la app para huéspedes.' } },
+    barco: { re: /boat|yacht|iate|barco|catamar|charter|sail|veleiro|velero|lancha|marina|escuna|schooner|snorkel|scuba|diving|dive shop|mergulho|buceo|jet ?ski/i,
+      pag: 'barco-bordo.html', ico: '⛵',
+      pt: { t: 'À parte: o <em>app a bordo</em> de vocês', s: 'Além dos planos, fazemos o app do barco: cada mesa tem um QR Code e o passageiro pede bebida e petisco, reserva mergulho, o vídeo com drone ou o próximo passeio e fala com a tripulação pelo celular. Tudo entra na comanda da mesa. É contratado à parte, conforme o que vocês precisarem.', m: 'Oi Lucas! Vi a proposta do {n} e quero saber do app a bordo.' },
+      en: { t: 'Add-on: your own <em>on-board app</em>', s: "Besides the plans, we build your boat's app: every table gets a QR code, and passengers order drinks and snacks, book a dive, a drone video of the trip or their next trip, and chat with the crew from their phone. Everything goes on the table's tab. It's a separate add-on, sized to what you need.", m: 'Hi Lucas! I saw the proposal for {n} and I want to know about the on-board app.' },
+      es: { t: 'Aparte: la <em>app a bordo</em> de ustedes', s: 'Además de los planes, hacemos la app del barco: cada mesa tiene un código QR y el pasajero pide bebidas y picadas, reserva buceo, el video con dron o el próximo paseo y habla con la tripulación desde el celular. Todo se carga a la cuenta de la mesa. Se contrata aparte, según lo que necesiten.', m: '¡Hola Lucas! Vi la propuesta de {n} y quiero saber de la app a bordo.' } }
+  };
+  function tipoHosp() {
+    if (c.h === 'hotel' || c.h === 'barco') return c.h;
+    var t = String(c.s || '');
+    if (HOSPD.hotel.re.test(t)) return 'hotel';
+    if (HOSPD.barco.re.test(t)) return 'barco';
+    return '';
+  }
+  function linkHosp(k) {
+    return 'https://www.lhartdesign.com/demos/' + HOSPD[k].pag + '?lang=' + lang + '&n=' + encodeURIComponent(c.n) + '&p=' + encodeURIComponent(location.href);
+  }
+
   // 16/11/2026, o Lucas: "precisa deixar explicado que além do nosso valor tem o
   // investimento do tráfego para ter resultado, que é conforme o conversado".
   var ANUNCIO = {
@@ -387,6 +414,7 @@ h2 em{font-style:normal;color:var(--ac)}
   }).join('');
 
   var appUrl = linkDoApp();
+  var hosp = appUrl ? '' : tipoHosp(), HT = hosp ? (HOSPD[hosp][lang] || HOSPD[hosp].en) : null;
   var FF = F[lang] || F.en;
   // Plano sem gravação (Digital): se TODAS as opções são assim, a etapa 2 vira
   // "vocês enviam as fotos"; se só uma é, a nota avisa.
@@ -450,6 +478,11 @@ h2 em{font-style:normal;color:var(--ac)}
       '<h2 style="margin-top:14px">' + T.appT + '</h2><p class="s">' + T.appS + '</p>' +
       '<div class="app-bt"><a class="btn" href="' + esc(appUrl) + '" target="_blank" rel="noopener">📱 ' + T.appB + '</a>' +
       '<a class="btn g" target="_blank" rel="noopener" href="' + wa(T.appM.replace('{n}', c.n)) + '">' + T.appQ + '</a></div></div></div></section>' : '') +
+    (hosp ?
+      '<section class="sec" id="app"><div class="wrap"><div class="app"><span class="eyebrow"><i></i>App</span>' +
+      '<h2 style="margin-top:14px">' + HT.t + '</h2><p class="s">' + HT.s + '</p>' +
+      '<div class="app-bt"><a class="btn" href="' + esc(linkHosp(hosp)) + '" target="_blank" rel="noopener">' + HOSPD[hosp].ico + ' ' + T.appB + '</a>' +
+      '<a class="btn g" target="_blank" rel="noopener" href="' + wa(HT.m.replace('{n}', c.n)) + '">' + T.appQ + '</a></div></div></div></section>' : '') +
 
     '<section class="sec alt"><div class="wrap"><div class="cta"><h2>' + T.duvida + '</h2><p>' + T.duvidaT + '</p>' +
     '<a class="btn" target="_blank" rel="noopener" href="' + wa(T.msgD.replace('{n}', c.n)) + '">' + T.falar + '</a></div></div></section>';
