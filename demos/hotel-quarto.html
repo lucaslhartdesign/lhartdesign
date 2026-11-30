@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<title>Casa Salina: pedido no quarto | Lhart Design</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hospeda.css?v=2">
+<style>
+:root{
+  --page:#0f1b2d;--pcard:#16243a;--pink:#eef2f8;--pmu:#a3b3ca;--pline:#283b58;
+  --bg:#f7f9fc;--card:#fff;--ink:#13233f;--mu:#5b6b86;--line:#dbe3ef;--rad:16px;--artbg:#e8eff9;
+  --ac:#1f4e8c;--acink:#fff;--ac2:#f0b429;--f1:'Young Serif',Georgia,serif;
+  --cov:#1f4e8c;--cov2:#1f4e8c;--covink:#fff;--covpato:.2;
+  /* azulejo: losangos cruzados com um círculo no centro de cada peça */
+  --covpat:radial-gradient(circle,transparent 8px,#fff 9px 10.5px,transparent 11.5px) 0 0/44px 44px,
+           linear-gradient(45deg,transparent 48%,#fff 49% 51%,transparent 52%) 0 0/44px 44px,
+           linear-gradient(-45deg,transparent 48%,#fff 49% 51%,transparent 52%) 0 0/44px 44px;
+  --kbg:#eef2f8;--c0:#c9671c;--c1:#1f4e8c;--c2:#0e8a7e;--c3:#1a8a5a;
+}
+.fob{background:#fff;color:#1f4e8c}
+</style>
+</head><body>
+<header class="demo">
+  <div><h1>Casa Salina: pedido pelo celular, direto do quarto</h1>
+  <p>O hóspede lê o QR Code do quarto e pede comida, toalhas, passeios e transfer sem ligar para a recepção. Tudo chega no painel da equipe e entra na conta do quarto. Hotel fictício: nada é cobrado.</p></div>
+  <div class="dbt"><a href="../mesa.html#hospedagem">← Voltar</a><a href="barco-bordo.html">Ver a demo do barco</a><a class="main" id="wa" href="#">Quero no meu hotel</a><div id="langsw"></div></div>
+</header>
+<main class="stage">
+  <section class="col" id="col-g" aria-label="Celular do hóspede">
+    <div class="lb"><i></i><span>Celular do hóspede</span></div>
+    <div class="dev"><div class="sb"><span class="clk">9:41</span><span>5G</span></div>
+      <div class="sc" id="g-sc"></div><div id="g-toast"></div>
+      <button class="cbar" id="g-cbar" hidden></button>
+      <div class="tabs" id="g-tabs" role="tablist"></div><div id="g-sheet"></div></div>
+  </section>
+  <section class="col" id="col-k" aria-label="Painel da equipe">
+    <div class="lb"><i></i><span>Painel da equipe: cozinha, governança e recepção</span></div>
+    <div class="dev tab"><div class="kh"><div class="t"><b>Casa Salina</b><small>Painel da equipe</small></div><div class="kc" id="k-cnt"></div></div>
+      <div class="kf" id="k-f"></div><div class="kb" id="k-b"></div></div>
+  </section>
+</main>
+<nav class="mt"><button id="mt-g" type="button">Hóspede</button><button id="mt-k" type="button">Equipe <span class="dot"></span></button></nav>
+
+<script src="../i18n-pages.js"></script>
+<script src="../i18n-hospeda.js?v=4"></script>
+<script>
+window.HOSP = {
+  titulo: { pt: 'Casa Salina: pedido no quarto | Lhart Design', en: 'Casa Salina: in-room ordering | Lhart Design', es: 'Casa Salina: pedido desde la habitación | Lhart Design' },
+  nome: 'Casa Salina', sub: 'Hotel à beira-mar', hospede: 'Mariana', unidade: 'Quarto 204', fobIco: '🔑',
+  tabNome: ['Pedir', 'Serviços', 'Passeios', 'Conta'], tabIco: ['🍽️', '🛎️', '⛵', '🧾'],
+  cats: [
+    { id: 'cafe', nome: 'Café da manhã', setor: 'cozinha', itens: [
+      { id: 'h1', nome: 'Café da manhã no quarto', desc: 'Frutas, pães, ovos mexidos, suco e café', e: '🥐', p: [89, 18] },
+      { id: 'h2', nome: 'Tapioca de queijo coalho', e: '🫓', p: [28, 6] },
+      { id: 'h3', nome: 'Açaí com granola', e: '🍧', p: [32, 7] } ] },
+    { id: 'pratos', nome: 'Pratos', setor: 'cozinha', itens: [
+      { id: 'h4', nome: 'Moqueca de peixe', desc: 'Para duas pessoas, com arroz e farofa', e: '🍲', p: [148, 30] },
+      { id: 'h5', nome: 'Club sandwich', desc: 'Com batata rústica', e: '🥪', p: [52, 11] },
+      { id: 'h6', nome: 'Salada tropical', e: '🥗', p: [44, 9] } ] },
+    { id: 'bebidas', nome: 'Bebidas', setor: 'cozinha', itens: [
+      { id: 'h7', nome: 'Caipirinha', e: '🍹', p: [32, 7] },
+      { id: 'h8', nome: 'Água de coco', e: '🥥', p: [14, 3] },
+      { id: 'h9', nome: 'Espumante (garrafa)', e: '🍾', p: [210, 42] },
+      { id: 'h10', nome: 'Café espresso', e: '☕', p: [9, 2] } ] }
+  ],
+  servIntro: 'Sem ligar para a recepção: toque no que precisa e a equipe já recebe.',
+  servicos: [
+    { id: 's1', nome: 'Toalhas extras', e: '🧺', setor: 'gov' },
+    { id: 's2', nome: 'Arrumar o quarto', e: '🧹', setor: 'gov', opcoes: ['Agora', 'Às 14h', 'Às 16h'] },
+    { id: 's3', nome: 'Travesseiro extra', e: '🛏️', setor: 'gov' },
+    { id: 's4', nome: 'Balde de gelo', e: '🧊', setor: 'cozinha' },
+    { id: 's5', nome: 'Late checkout', desc: 'Sujeito a disponibilidade', e: '🕐', setor: 'rec', opcoes: ['Até 14h', 'Até 16h'] },
+    { id: 's6', nome: 'Táxi ou transfer', e: '🚕', setor: 'rec', opcoes: ['Em 15 min', 'Em 30 min', 'Em 1 hora'] }
+  ],
+  expIntro: 'Reserve pelo celular. A recepção confirma e o valor entra na conta do quarto.',
+  expNota: 'A recepção confirma o horário e o valor entra na conta do quarto.',
+  exps: [
+    { id: 'e1', nome: 'Passeio de barco às ilhas', desc: 'Saída às 9h do píer do hotel, volta às 15h', quando: 'Saídas às 9h', e: '⛵', p: [180, 36], porPessoa: true, horarios: ['Amanhã, 9h', 'Sábado, 9h'], setor: 'rec' },
+    { id: 'e2', nome: 'Massagem relaxante', desc: '50 minutos no spa do hotel', quando: 'Hoje e amanhã', e: '💆', p: [220, 44], porPessoa: true, max: 2, horarios: ['Hoje, 17h', 'Hoje, 18h', 'Amanhã, 10h'], setor: 'rec' },
+    { id: 'e3', nome: 'Transfer para o aeroporto', desc: 'Carro privativo, até 4 pessoas', quando: 'Todos os dias', e: '🚐', p: [150, 30], horarios: ['Domingo, 8h', 'Domingo, 11h'], setor: 'rec' }
+  ],
+  info: [
+    { t: 'Wi-Fi', v: 'CasaSalina · maresia204' }, { t: 'Check-out', v: 'Até 12h' },
+    { t: 'Café da manhã', v: 'Das 7h às 10h30' }, { t: 'Recepção', v: 'Disque 9' }
+  ],
+  contaTitulo: 'Conta do quarto',
+  contaNota: 'Tudo o que você pede entra na conta do quarto e é pago no check-out.',
+  pagar: ['Na conta do quarto', 'Pix agora'], pagarAgora: false,
+  notaPh: 'Ex.: sem cebola, entregar às 20h',
+  setores: [['cozinha', 'Cozinha e bar'], ['gov', 'Governança'], ['rec', 'Recepção']],
+  dicaPedido: 'Na demonstração, avance o pedido no painel da equipe.',
+  dicaExp: 'Na demonstração, confirme a reserva no painel da equipe.',
+  avisos: {
+    pedido: ['A cozinha começou o seu pedido.', 'Seu pedido está a caminho do quarto.', 'Pedido entregue. Bom apetite!'],
+    servico: ['A equipe recebeu o seu pedido.', 'A equipe está a caminho do quarto.', 'Pronto! Pedido atendido.'],
+    exp: ['Reserva confirmada. O valor entrou na conta do quarto.']
+  },
+  simular: '+ Pedido de outro quarto',
+  seed: [
+    { tipo: 'pedido', unidade: 'Quarto 101', setor: 'cozinha', itens: [{ n: 'Club sandwich', q: 1 }], pag: 'Na conta do quarto', min: 14, status: 2 },
+    { tipo: 'pedido', unidade: 'Quarto 108', setor: 'cozinha', itens: [{ n: 'Caipirinha', q: 2 }, { n: 'Água de coco', q: 1 }], pag: 'Na conta do quarto', min: 6, status: 1 },
+    { tipo: 'servico', unidade: 'Quarto 312', setor: 'gov', itens: [{ n: 'Toalhas extras' }], min: 2, status: 0 },
+    { tipo: 'exp', unidade: 'Quarto 215', setor: 'rec', itens: [{ n: 'Massagem relaxante', det: 'Hoje, 18h' }], nota: '2 pessoas', pag: 'Na conta do quarto', min: 9, status: 0 }
+  ],
+  simulados: [
+    { tipo: 'pedido', unidade: 'Quarto 117', setor: 'cozinha', itens: [{ n: 'Moqueca de peixe', q: 1 }, { n: 'Caipirinha', q: 2 }], pag: 'Na conta do quarto' },
+    { tipo: 'servico', unidade: 'Quarto 305', setor: 'gov', itens: [{ n: 'Arrumar o quarto', det: 'Às 14h' }] },
+    { tipo: 'servico', unidade: 'Quarto 109', setor: 'rec', itens: [{ n: 'Táxi ou transfer', det: 'Em 30 min' }] },
+    { tipo: 'pedido', unidade: 'Quarto 221', setor: 'cozinha', itens: [{ n: 'Café da manhã no quarto', q: 2 }], nota: 'Entregar às 8h', pag: 'Na conta do quarto' }
+  ],
+  waMsg: 'Oi! Vi a demo de pedido no quarto do hotel e quero no meu hotel.'
+};
+</script>
+<script src="hospeda.js?v=4"></script>
+</body></html>
