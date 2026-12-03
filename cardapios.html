@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR" data-lp="cardapios"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#161826">
+<title>Cardápio digital para restaurante: veja 7 funcionando — Lhart Design</title>
+<meta name="description" content="Abra no celular 7 cardápios digitais de verdade: pizzaria, hambúrguer, japonês, açaí, lanchonete e marmitaria. Pedido pelo QR Code da mesa ou pelo link, Pix direto na conta, sem comissão.">
+<meta property="og:type" content="website"><meta property="og:title" content="Cardápio digital: veja 7 funcionando — Lhart Design">
+<meta property="og:description" content="Pizzaria, hambúrguer, japonês, açaí, lanchonete e marmitaria. Abra no celular e faça um pedido de teste.">
+<meta property="og:image" content="https://www.lhartdesign.com/assets/og-lhart.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161826;--p:#1c1e2e;--p2:#232532;--ln:#34374a;--gold:#9184d9;--gold2:#d2cefd;--ac:#b5abfc;--gr:#4be39a;--am:#ffd98a;--ink:#f1f1f5;--mu:#a3a7ba;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;background:#161826ec;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.top img{display:block;height:38px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--gr);color:#0d1a13;font:800 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px #4be39a40;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.btn.g{background:#ffffff0d;color:var(--ink);border:1px solid #ffffff2e;box-shadow:none}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px;box-shadow:none}
+h1,h2,h3{margin:0}
+h1{font:400 clamp(44px,8.4vw,84px)/.95 'Bebas Neue',sans-serif;letter-spacing:.01em;overflow-wrap:anywhere}
+h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,#d2cefd,#b5abfc 40%,#9184d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:400 clamp(34px,5.6vw,54px)/1 'Bebas Neue',sans-serif}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:#9184d929;border:1px solid #b5abfc66;color:var(--gold2);font:800 12px Inter;letter-spacing:.09em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;padding:48px 0 40px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:120%;z-index:-1;background:radial-gradient(45% 55% at 18% 35%,#9184d955,transparent 70%),radial-gradient(35% 45% at 85% 20%,#4be39a22,transparent 70%)}
+.hero h1{margin:18px 0 16px;max-width:15ch}
+.lead{max-width:58ch;color:#dcdeea;font-size:clamp(17px,2.3vw,19px);line-height:1.6;margin:0 0 22px}
+.lead b{color:#fff}
+.pra{display:none;margin:0 0 6px;color:var(--gr);font-weight:700}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.selos li{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:#ffffff0b;border:1px solid #ffffff1f;font-size:14px;font-weight:600}
+.selos li::before{content:"✓";display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--gr);color:#0d1a13;font-size:11px;font-weight:900}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.sec{padding:56px 0;border-top:1px solid var(--ln)}
+.sec.alt{background:linear-gradient(180deg,#1c1e2e,#191b29)}
+.s{color:#c3c6d4;font-size:17px;line-height:1.6;max-width:62ch;margin:12px 0 28px}
+.s b{color:#fff}
+/* galeria: cada cartão é um celular com o cardápio de verdade */
+.galeria{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.loja{display:flex;flex-direction:column;border-radius:26px;background:var(--p2);border:1px solid var(--ln);overflow:hidden;text-decoration:none;transition:border-color .2s,transform .2s}
+.loja:hover{border-color:#b5abfc88;transform:translateY(-3px)}
+.loja .tela{position:relative;aspect-ratio:390/560;overflow:hidden;background:#0d0e16;border-bottom:1px solid var(--ln)}
+.loja .tela img{display:block;width:100%;height:auto}
+.loja .tela::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,transparent,#232532)}
+.loja .tag{position:absolute;top:12px;left:12px;z-index:1;padding:5px 11px;border-radius:99px;background:#161826d9;border:1px solid #ffffff2a;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.loja.mesa .tag{background:#4be39a;color:#0d1a13;border-color:#4be39a}
+.loja .txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.loja b{font-size:17px}
+.loja span{color:var(--mu);font-size:14px;line-height:1.4}
+.loja .abrir{margin-top:auto;padding-top:10px;color:var(--gr);font-weight:800;font-size:15px}
+.nota{margin:18px 0 0;color:var(--mu);font-size:14px}
+.mais{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mais div{padding:20px;border-radius:20px;background:var(--p2);border:1px solid var(--ln)}
+.mais i{font-style:normal;font-size:28px}.mais h3{margin:8px 0 4px;font-size:17px}.mais p{margin:0;color:var(--mu);font-size:15px;line-height:1.5}
+.passos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:0;padding:0;list-style:none}
+.passos li{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--p2);border:1px solid var(--ln)}
+.passos .n{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e4e0ff,#9184d9);color:#0b0c14;font:900 16px Inter}
+.passos b{display:block;margin-bottom:3px}.passos span{color:var(--mu);font-size:15px;line-height:1.45}
+.plano{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:stretch}
+.card{position:relative;display:flex;flex-direction:column;padding:22px;border-radius:22px;background:linear-gradient(160deg,#ffffff08,#232532);border:1px solid var(--ln)}
+.card.dest{border-color:#b5abfc88;box-shadow:0 0 0 1px #9184d955,0 18px 50px #9184d92e}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0 0 12px;color:var(--mu);font-size:15px;line-height:1.5}
+.card ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}
+.card li{display:flex;gap:9px;font-size:15px;line-height:1.4;color:#dcdeea}
+.card li::before{content:"✓";color:var(--gr);font-weight:900}
+.preco{margin-top:auto;padding-top:14px;border-top:1px solid var(--ln)}
+.preco small{display:block;color:var(--mu);font-size:13px}
+.preco b{font:400 36px/1.1 'Bebas Neue',sans-serif;letter-spacing:.02em;color:var(--gold2)}
+.preco b span{font:600 15px Inter;color:var(--mu);letter-spacing:0}
+.bonus{margin:0 0 16px;padding:11px 13px;border-radius:14px;background:#4be39a14;border:1px solid #4be39a55;color:#c9f7df;font-size:14px;line-height:1.45}
+.bonus b{color:#fff}
+.faq{display:grid;gap:10px;max-width:800px}
+.faq details{border:1px solid var(--ln);border-radius:16px;background:var(--p2)}
+.faq details[open]{border-color:#9184d977}
+.faq summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--ac);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq p{margin:0;padding:0 20px 17px;color:#c9cbd6;line-height:1.55}
+.cta{text-align:center;padding:36px 18px;border-radius:26px;background:radial-gradient(60% 90% at 50% 0%,#9184d933,transparent),#1c1e2e;border:1px solid #9184d955}
+.cta p{color:var(--mu);font-size:17px;margin:12px auto 24px;max-width:50ch;line-height:1.55}
+.fim{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 96px}
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#161826f2;border-top:1px solid var(--ln);display:none}
+.fixo .btn{width:100%}
+@media(max-width:700px){.fixo{display:block}.top .btn{display:none}.galeria{grid-template-columns:repeat(2,1fr);gap:12px}.loja .txt{padding:12px}.loja b{font-size:15px}.loja span{font-size:13px}}
+@media(max-width:700px){#lhc-btn{display:none!important}}
+</style>
+</head><body>
+<div class="top"><div class="wrap"><a href="restaurantes.html" aria-label="Lhart Design"><img src="assets/logo.png" alt="Lhart Design" width="120" height="38"></a>
+<a class="btn wa" href="#">Chamar no WhatsApp</a></div></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Cardápio digital · sem comissão</span>
+  <h1>Seu cardápio no celular do cliente, <em>pedido direto na cozinha</em></h1>
+  <p class="pra" id="pra"></p>
+  <p class="lead">O cliente abre pelo <b>QR Code da mesa</b>, pelo link do Instagram ou do WhatsApp, escolhe com foto e paga no <b>Pix, que cai direto na sua conta</b>. A cozinha recebe o pedido certo, sem erro de anotação e sem esperar o garçom.</p>
+  <ul class="selos"><li>Sem comissão por pedido</li><li>Cliente não baixa aplicativo</li><li>Você muda preço quando quiser</li></ul>
+  <div class="acoes"><a class="btn" href="#exemplos">▶ Ver os 7 cardápios funcionando</a><a class="btn g wa" href="#">💬 Quero o meu</a></div>
+</div></section>
+
+<section class="sec alt" id="exemplos"><div class="wrap">
+  <h2>Abra um <em>de verdade</em> no seu celular</h2>
+  <p class="s">Estes são cardápios do nosso sistema, com pratos de exemplo. <b>Toque, escolha e faça um pedido de teste</b>: nada é cobrado. O seu fica com a sua marca, as suas fotos e os seus preços.</p>
+  <div class="galeria">
+    <a class="loja mesa" href="https://delivery.lhartdesign.com/c/demo-brasa-ponto?mesa=7&amp;k=cb9970df91" target="_blank" rel="noopener">
+      <div class="tela"><span class="tag">Pedido na mesa 7</span><img src="assets/cardapios/brasa-ponto.jpg" alt="Cardápio da hamburgueria Brasa e Ponto aberto no celular" width="585" height="1140" loading="lazy"></div>
+      <div class="txt"><b>Brasa &amp; Ponto</b><span>Hamburgueria · como se você estivesse sentado na mesa 7</span><span class="abrir">Abrir no celular ↗</span></div></a>
+    <a class="loja" href="https://delivery.lhartdesign.com/c/demo-forno-a-lenha" target="_blank" rel="noopener">
+      <div class="tela"><span class="tag">Pizzaria</span><img src="assets/cardapios/forno-a-lenha.jpg" alt="Cardápio da pizzaria Forno a Lenha aberto no celular" width="585" height="1140" loading="lazy"></div>
+      <div class="txt"><b>Forno a Lenha</b><span>Pizzas artesanais: o cliente monta a dele</span><span class="abrir">Abrir no celular ↗</span></div></a>
+    <a class="loja" href="https://delivery.lhartdesign.com/c/demo-sushi-zen" target="_blank" rel="noopener">
+      <div class="tela"><span class="tag">Japonês</span><img src="assets/cardapios/sushi-zen.jpg" alt="Cardápio do restaurante japonês Sushi Zen aberto no celular" width="585" height="1140" loading="lazy"></div>
+      <div class="txt"><b>Sushi Zen</b><span>Combinados e hot rolls, entrega ou retirada</span><span class="abrir">Abrir no celular ↗</span></div></a>
+    <a class="loja" href="https://delivery.lhartdesign.com/c/demo-acai-tropical" target="_blank" rel="noopener">
+      <div class="tela"><span class="tag">Açaí</span><img src="assets/cardapios/acai-tropical.jpg" alt="Cardápio da loja Açaí Tropical aberto no celular" width="585" height="1140" loading="lazy"></div>
+      <div class="txt"><b>Açaí Tropical</b><span>Monte o copo: tamanho, complementos e coberturas</span><span class="abrir">Abrir no celular ↗</span></div></a>
+    <a class="loja" href="https://delivery.lhartdesign.com/c/demo-burger-neon" target="_blank" rel="noopener">
+      <div class="tela"><span class="tag">Smash burger</span><img src="assets/cardapios/burger-neon.jpg" alt="Cardápio da hamburgueria Burger Neon aberto no celular" width="585" height="1140" loading="lazy"></div>
+      <div class="txt"><b>Burger Neon</b><span>Visual escuro para casa que abre de madrugada</span><span class="abrir">Abrir no celular ↗</span></div></a>
+    <a class="loja" href="https://delivery.lhartdesign.com/c/demo-sabor-express" target="_blank" rel="noopener">
+      <div class="tela"><span class="tag">Lanchonete</span><img src="assets/cardapios/sabor-express.jpg" alt="Cardápio da lanchonete Sabor Express aberto no celular" width="585" height="1140" loading="lazy"></div>
+      <div class="txt"><b>Sabor Express</b><span>Lanches, pizzas e porções no mesmo cardápio</span><span class="abrir">Abrir no celular ↗</span></div></a>
+    <a class="loja" href="https://delivery.lhartdesign.com/c/demo-dona-rita" target="_blank" rel="noopener">
+      <div class="tela"><span class="tag">Marmitaria</span><img src="assets/cardapios/dona-rita.jpg" alt="Cardápio da Marmitaria Dona Rita aberto no celular" width="585" height="1140" loading="lazy"></div>
+      <div class="txt"><b>Dona Rita</b><span>Marmitas, prato do dia e feijoada</span><span class="abrir">Abrir no celular ↗</span></div></a>
+  </div>
+  <p class="nota">Cada um tem um visual. O do seu restaurante segue as cores e o logo da casa.</p>
+</div></section>
+
+<section class="sec" id="tem"><div class="wrap">
+  <h2>O que vem <em>no seu cardápio</em></h2>
+  <p class="s">Tudo o que o cliente precisa para pedir sozinho, e tudo o que você precisa para não perder pedido.</p>
+  <div class="mais">
+    <div><i>📱</i><h3>QR Code e NFC na mesa</h3><p>O cliente aponta ou encosta o celular e o cardápio abre. O pedido chega na cozinha com o número da mesa.</p></div>
+    <div><i>🔗</i><h3>Link no Instagram e WhatsApp</h3><p>O mesmo cardápio vira o link da bio e a resposta pronta do WhatsApp. Quem vê, já pede.</p></div>
+    <div><i>🍕</i><h3>Monte do jeito dele</h3><p>Pizza montada, burger com adicional, açaí com complemento. O preço soma sozinho, sem erro.</p></div>
+    <div><i>💸</i><h3>Pix direto na conta</h3><p>O pagamento cai na conta do restaurante. Nenhuma porcentagem sobre o que você vende.</p></div>
+    <div><i>✏️</i><h3>Painel para mudar tudo</h3><p>Acabou um prato ou mudou o preço? Você muda no painel e vale na hora.</p></div>
+    <div><i>🌎</i><h3>Português e inglês</h3><p>Turista abre o cardápio no idioma dele e pede sem precisar de garçom tradutor.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="como"><div class="wrap">
+  <h2>Como <em>funciona</em></h2>
+  <p class="s">A gente monta, você só usa.</p>
+  <ol class="passos">
+    <li><span class="n">1</span><div><b>Você manda o cardápio</b><span>Pratos, preços e fotos. Sem foto? A gente faz.</span></div></li>
+    <li><span class="n">2</span><div><b>A gente monta e entrega pronto</b><span>Cardápio no ar com a sua marca e o QR Code de cada mesa para imprimir.</span></div></li>
+    <li><span class="n">3</span><div><b>O cliente pede, a cozinha recebe</b><span>Pedido certo, pago e com o número da mesa.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="plano"><div class="wrap">
+  <h2>Quanto <em>custa</em></h2>
+  <p class="s">Começa pelo cardápio. O delivery e a divulgação você contrata depois, se quiser.</p>
+  <div class="plano">
+    <article class="card dest"><h3>📱 Cardápio digital com QR Code</h3>
+      <p>Cardápio com a sua marca, QR Code de cada mesa e link para o Instagram e o WhatsApp.</p>
+      <ul><li>Pedido na mesa chega na cozinha com o número da mesa</li><li>Painel para mudar prato e preço</li><li>Pix direto na sua conta, sem comissão</li></ul>
+      <div class="bonus"><b>Fechou o cardápio?</b> Ganha <b>1 mês de teste do app de delivery</b>, se o restaurante faz entrega.</div>
+      <div class="preco"><small>Cardápio digital</small><b>R$ 400</b></div></article>
+    <article class="card"><h3>📸 Fotos e vídeos dos pratos</h3>
+      <p>Foto que dá fome vende mais no cardápio. A gente fotografa e edita, ou edita o que você gravar no celular.</p>
+      <ul><li>Fotos dos pratos para o cardápio e o Instagram</li><li>Vídeos curtos para Reels e anúncios</li><li>Anúncios para quem mora por perto</li></ul>
+      <div class="preco"><small>Social media</small><b>Ver planos</b></div>
+      <p style="margin:12px 0 0"><a class="btn g" href="restaurantes.html#planos">Ver os planos de social media</a></p></article>
+  </div>
+</div></section>
+
+<section class="sec alt" id="duvidas"><div class="wrap">
+  <h2>Dúvidas <em>comuns</em></h2>
+  <p class="s">Toque na pergunta para ver a resposta.</p>
+  <div class="faq">
+    <details open><summary>O cliente precisa baixar aplicativo?</summary><p>Não. O cardápio abre no navegador do celular, pelo QR Code da mesa ou pelo link que você manda no WhatsApp e no Instagram.</p></details>
+    <details><summary>Vocês cobram comissão por pedido?</summary><p>Não. Não existe porcentagem sobre as vendas, e o Pix de cada pedido cai direto na sua conta.</p></details>
+    <details><summary>E se eu não tenho motoboy?</summary><p>Sem problema. O cardápio funciona com pedido na mesa e retirada no balcão. O delivery é opcional.</p></details>
+    <details><summary>Em quanto tempo fica pronto?</summary><p>Com o cardápio e as fotos em mãos, a gente monta rápido. Me chama no WhatsApp que eu te passo o prazo do seu.</p></details>
+    <details><summary>Dá para mudar preço e cardápio depois?</summary><p>Dá. Mudou o preço ou acabou um item, você atualiza no painel e vale na hora.</p></details>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="cta"><h2>Quer ver o <em>seu</em> assim?</h2>
+  <p>Me manda o cardápio de vocês no WhatsApp. Eu te mostro como fica com a sua marca e te passo o prazo.</p>
+  <a class="btn wa" href="#">💬 Chamar o Lucas no WhatsApp</a></div>
+</div></section>
+</main>
+<div class="fim">© 2026 Lhart Design · Santos/SP</div>
+<div class="fixo"><a class="btn wa" href="#">💬 Quero o meu cardápio</a></div>
+
+<script>
+(function () {
+  /* ?d=<nome em base64url> (o que o SniperLeads manda) ou ?n=Nome: a página fala com o restaurante. */
+  var q = new URLSearchParams(location.search);
+  function lerD(d) {
+    try {
+      d = d.replace(/-/g, '+').replace(/_/g, '/'); while (d.length % 4) d += '=';
+      var b = atob(d), u = new Uint8Array(b.length);
+      for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      return new TextDecoder().decode(u);
+    } catch (e) { return ''; }
+  }
+  var nome = (q.get('d') ? lerD(q.get('d')) : (q.get('n') || '')).replace(/[<>"]/g, '').trim().slice(0, 60);
+  var camp = (q.get('utm_campaign') || '').replace(/[^\w\- ]/g, '').slice(0, 40);
+  if (nome) {
+    var pra = document.getElementById('pra');
+    pra.textContent = nome + ', separei estes exemplos pra vocês.';
+    pra.style.display = 'block';
+  }
+  var texto = 'Oi Lucas! Vi os cardápios de exemplo e quero um para ' + (nome ? 'o nosso restaurante (' + nome + ')' : 'o meu restaurante') + '.' + (camp && !nome ? ' (campanha: ' + camp + ')' : '');
+  var href = 'https://wa.me/5511989304239?text=' + encodeURIComponent(texto);
+  [].forEach.call(document.querySelectorAll('a.wa'), function (a) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; });
+})();
+</script>
+<script src="pixel.js?v=1" defer></script>
+<script src="lh-site.js?v=2" defer data-bottom="84"></script>
+</body></html>
