@@ -35,7 +35,20 @@ h2{font:400 clamp(34px,5.6vw,54px)/1 'Bebas Neue',sans-serif}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:#9184d929;border:1px solid #b5abfc66;color:var(--gold2);font:800 12px Inter;letter-spacing:.09em;text-transform:uppercase}
 .hero{position:relative;overflow:hidden;padding:48px 0 40px;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:120%;z-index:-1;background:radial-gradient(45% 55% at 18% 35%,#9184d955,transparent 70%),radial-gradient(35% 45% at 85% 20%,#4be39a22,transparent 70%)}
-.hero h1{margin:18px 0 16px;max-width:15ch}
+.hero .cols{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.hero .cols{grid-template-columns:1.1fr .9fr}}
+.hero h1{margin:18px 0 16px;max-width:15ch;font-size:clamp(44px,6.4vw,76px)}
+/* o cardápio ao vivo: a demo do site (mesma origem) dentro de um celular, usável */
+.vivo{display:flex;flex-direction:column;align-items:center;gap:12px}
+.troca{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.troca button{border:1px solid #ffffff2a;background:#ffffff0b;color:var(--ink);border-radius:99px;padding:7px 13px;font:700 13px Inter;cursor:pointer}
+.troca button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#161826}
+.cel{position:relative;width:min(330px,86vw);aspect-ratio:390/780;border-radius:44px;padding:11px;background:linear-gradient(160deg,#3a3d52,#1b1d2a);box-shadow:0 0 0 1px #ffffff1f,0 40px 90px #000a,0 0 60px #9184d940}
+.cel::before{content:"";position:absolute;top:19px;left:50%;translate:-50% 0;width:90px;height:22px;border-radius:99px;background:#0b0c12;z-index:2}
+.cel .tela{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+.cel iframe{position:absolute;left:0;top:0;width:390px;border:0;transform-origin:0 0;background:#fff}
+.vivo small{color:var(--mu);font-size:13px;text-align:center}
+.vivo small b{color:var(--gr)}
 .lead{max-width:58ch;color:#dcdeea;font-size:clamp(17px,2.3vw,19px);line-height:1.6;margin:0 0 22px}
 .lead b{color:#fff}
 .pra{display:none;margin:0 0 6px;color:var(--gr);font-weight:700}
@@ -103,13 +116,24 @@ h2{font:400 clamp(34px,5.6vw,54px)/1 'Bebas Neue',sans-serif}
 <a class="btn wa" href="#">Chamar no WhatsApp</a></div></div>
 
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap cols"><div>
   <span class="eyebrow">Cardápio digital · sem comissão</span>
   <h1>Seu cardápio no celular do cliente, <em>pedido direto na cozinha</em></h1>
   <p class="pra" id="pra"></p>
   <p class="lead">O cliente abre pelo <b>QR Code da mesa</b>, pelo link do Instagram ou do WhatsApp, escolhe com foto e paga no <b>Pix, que cai direto na sua conta</b>. A cozinha recebe o pedido certo, sem erro de anotação e sem esperar o garçom.</p>
   <ul class="selos"><li>Sem comissão por pedido</li><li>Cliente não baixa aplicativo</li><li>Você muda preço quando quiser</li></ul>
   <div class="acoes"><a class="btn" href="#exemplos">▶ Ver os 7 cardápios funcionando</a><a class="btn g wa" href="#">💬 Quero o meu</a></div>
+</div>
+<div class="vivo">
+  <div class="troca" role="group" aria-label="Escolha o tipo de restaurante">
+    <button type="button" data-f="delivery-forno-a-lenha" aria-pressed="true">🍕 Pizzaria</button>
+    <button type="button" data-f="delivery-burger-neon" aria-pressed="false">🍔 Burger</button>
+    <button type="button" data-f="delivery-sushi-zen" aria-pressed="false">🍣 Japonês</button>
+    <button type="button" data-f="delivery-acai-tropical" aria-pressed="false">🥤 Açaí</button>
+  </div>
+  <div class="cel"><div class="tela"><iframe id="vivo" title="Cardápio de exemplo funcionando" src="demos/delivery-forno-a-lenha.html?view=cliente" loading="eager"></iframe></div></div>
+  <small><b>Ao vivo:</b> toque, monte o prato e feche o pedido. Nada é cobrado.</small>
+</div>
 </div></section>
 
 <section class="sec alt" id="exemplos"><div class="wrap">
@@ -224,6 +248,20 @@ h2{font:400 clamp(34px,5.6vw,54px)/1 'Bebas Neue',sans-serif}
   var texto = 'Oi Lucas! Vi os cardápios de exemplo e quero um para ' + (nome ? 'o nosso restaurante (' + nome + ')' : 'o meu restaurante') + '.' + (camp && !nome ? ' (campanha: ' + camp + ')' : '');
   var href = 'https://wa.me/5511989304239?text=' + encodeURIComponent(texto);
   [].forEach.call(document.querySelectorAll('a.wa'), function (a) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; });
+})();
+</script>
+<script>
+(function () {
+  /* O cardápio ao vivo: a demo é desenhada em 390 px (largura de celular) e reduzida para caber no aparelho. */
+  var f = document.getElementById('vivo'), tela = f.parentNode;
+  function caber() { var k = tela.clientWidth / 390; f.style.height = (tela.clientHeight / k) + 'px'; f.style.transform = 'scale(' + k + ')'; }
+  caber(); addEventListener('resize', caber);
+  [].forEach.call(document.querySelectorAll('.troca button'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('.troca button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      f.src = 'demos/' + b.dataset.f + '.html?view=cliente';
+    });
+  });
 })();
 </script>
 <script src="pixel.js?v=1" defer></script>
