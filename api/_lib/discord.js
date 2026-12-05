@@ -65,8 +65,9 @@ function comSituacao(embed, chave, linha, cor) {
   const campos = (e.fields || []).map((c) => ({ ...c }));
   let sit = campos.find((c) => String(c.name || '').startsWith('📌'));
   const linhas = sit ? String(sit.value || '').split('\n').filter(Boolean) : [];
-  const resto = linhas.filter((l) => !l.startsWith(chave));
-  resto.push(linha);
+  const chaves = [].concat(chave);          // o começo das linhas que esta ação troca
+  const resto = linhas.filter((l) => !chaves.some((k) => l.startsWith(k)));
+  resto.push(...[].concat(linha));
   const valor = resto.join('\n').slice(-1024);
   if (sit) sit.value = valor; else campos.unshift({ name: '📌 Situação', value: valor, inline: false });
   e.fields = campos.slice(0, 25);
@@ -114,12 +115,13 @@ async function botao(it, redis) {
       '\n\n**Texto pronto para mandar ao cliente:**\n```\n' + r.texto + '\n```');
   }
   if (acao === 'assumir') {
-    // 05/12/2026 — o link direto para o WhatsApp ou o Instagram dele (o canal da conversa primeiro).
+    // 05/12/2026 — por onde falar com ele. As linhas vêm prontas do PC: canal
+    // (WhatsApp, Instagram ou os dois), telefone escrito e o Instagram inteiro.
     await evento(redis, { ...base, acao });
     const lead = json(await redis.get('dc:lead:' + id));
-    const c = lead && Array.isArray(lead.contatos) && lead.contatos[0];
-    const link = c && /^https:\/\/(wa\.me|instagram\.com|www\.instagram\.com)\//.test(String(c.url)) ? ' · [' + limpo(c.rotulo, 40) + '](' + c.url + ')' : '';
-    return atualiza(it, comSituacao(embed, '📞', '📞 Com **' + eu + '** desde ' + agoraSP() + link));
+    const contato = (lead && Array.isArray(lead.contato) ? lead.contato : []).map((l) => String(l).slice(0, 200)).slice(0, 3);
+    return atualiza(it, comSituacao(embed, ['📞', '🔀 Canal:', '☎️ Telefone:', '📸 Instagram:'],
+      ['📞 Com **' + eu + '** desde ' + agoraSP()].concat(contato)));
   }
   if (acao === 'fechou' || acao === 'naoquis') {
     await evento(redis, { ...base, acao });
@@ -260,7 +262,7 @@ async function sincronizar(corpo, redis) {
   for (const l of leads) {
     const id = String(parseInt(l && l.id, 10) || '');
     if (!id) continue;
-    await redis.set('dc:lead:' + id, JSON.stringify({ nome: limpo(l.nome, 80), pag: l.pag || null, prop: l.prop || null, contatos: Array.isArray(l.contatos) ? l.contatos.slice(0, 2) : [] }).slice(0, 20000), { ex: 86400 * 120 });
+    await redis.set('dc:lead:' + id, JSON.stringify({ nome: limpo(l.nome, 80), pag: l.pag || null, prop: l.prop || null, contato: Array.isArray(l.contato) ? l.contato.slice(0, 3) : [] }).slice(0, 20000), { ex: 86400 * 120 });
   }
   let eventos = [];
   try {
