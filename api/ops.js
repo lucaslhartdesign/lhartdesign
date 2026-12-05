@@ -2,6 +2,8 @@
 //   GET  /api/ops?a=monitor   -> confere o app, o cardápio e o certificado e AVISA no Telegram/WhatsApp se algo caiu
 //   POST /api/ops?a=aviso     -> a plataforma (servidor) manda um aviso para o celular do Lucas: { texto, urgente }
 //   GET  /api/ops?a=ping      -> só confere a chave
+//   POST /api/ops?a=discord   -> cliques e comandos do bot do Discord (assinatura Ed25519, sem chave)
+//   POST /api/ops?a=discord_sync -> o PC manda as fichas/tabelas e leva os cliques (OPS_KEY)
 // Protegida por OPS_KEY (variável da Vercel): header "x-ops-key". Chamada de 5 em 5 minutos pelo GitHub Actions.
 const crypto = require('crypto');
 const tls = require('tls');
@@ -121,47 +123,17 @@ async function monitor(redis) {
 // Sem chave: só encurta link das NOSSAS duas páginas, com um ?d= que abre
 // (JSON com nome e validade) — quem forjar um, forja o link longo do mesmo
 // jeito. Limite por IP. O apelido vive até 30 dias depois da validade.
-const PAGINAS_CURTAS = { proposta: '/previa/proposta.html', restaurante: '/previa/restaurante.html', jogos: '/previa/loja-jogos.html' };
-const SITE = 'https://www.lhartdesign.com';
-
-function lerD(d) {
-  if (!/^[A-Za-z0-9_-]{8,6000}$/.test(String(d || ''))) return null;
-  try {
-    const j = JSON.parse(Buffer.from(d, 'base64url').toString('utf8'));
-    return j && typeof j === 'object' && typeof j.n === 'string' && j.n.trim()
-      && /^\d{4}-\d{2}-\d{2}$/.test(String(j.a || '')) ? j : null;
-  } catch { return null; }
-}
-
-function apelido(texto, tamanho) {
-  const h = crypto.createHash('sha256').update(texto).digest();
-  let n = BigInt('0x' + h.toString('hex').slice(0, 24));
-  let s = '';
-  const ab = 'abcdefghijkmnpqrstuvwxyz23456789';     // sem l, o, 0, 1 (não confundem)
-  while (s.length < tamanho) { s += ab[Number(n % 32n)]; n /= 32n; }
-  return s;
-}
+const { PAGINAS_CURTAS, SITE, lerD, curtoDe } = require('./_lib/curto');
 
 async function encurtar(req, res, redis) {
   const b = bodyOf(req);
   const pagina = String(b.pagina || '');
   const d = String(b.d || '');
-  const j = lerD(d);
-  if (!PAGINAS_CURTAS[pagina] || !j) { res.status(400).json({ error: 'link' }); return; }
+  if (!PAGINAS_CURTAS[pagina] || !lerD(d)) { res.status(400).json({ error: 'link' }); return; }
   const { ipHash } = require('./_lib/util');
   if (await limited(redis, 'rl:curto:' + ipHash(req), 120, 3600)) { res.status(429).json({ error: 'limite' }); return; }
-  const vence = Date.parse(j.a + 'T23:59:59Z');
-  const ttl = Math.max(86400, Math.min(86400 * 120, Math.round((vence - Date.now()) / 1000) + 86400 * 30));
-  const valor = pagina + '|' + d;
-  for (const tam of [7, 10, 14]) {
-    const id = apelido(valor, tam);
-    const atual = await redis.get('curto:' + id);
-    if (atual && atual !== valor) continue;           // colisão: apelido maior
-    await redis.set('curto:' + id, valor, { ex: ttl });
-    res.status(200).json({ ok: true, id, url: SITE + '/p/' + id });
-    return;
-  }
-  res.status(500).json({ error: 'colisao' });
+  const r = await curtoDe(redis, pagina, d);
+  res.status(200).json({ ok: true, id: r.id, url: r.url });
 }
 
 // ── Aviso no celular com respostas prontas (18/11/2026) ─────────────────────
@@ -351,9 +323,39 @@ async function ir(req, res, redis) {
   res.status(302).end();
 }
 
+// ── Bot do Discord (05/12/2026): os cliques e comandos chegam aqui (api/_lib/discord.js) ──
+// O Discord assina o corpo CRU: tem de ser lido do fluxo antes de qualquer req.body.
+async function corpoCru(req) {
+  const partes = [];
+  try { for await (const c of req) partes.push(typeof c === 'string' ? Buffer.from(c) : c); } catch { /* sem fluxo */ }
+  if (partes.length) return Buffer.concat(partes).toString('utf8');
+  if (typeof req.body === 'string') return req.body;
+  if (Buffer.isBuffer(req.body)) return req.body.toString('utf8');
+  return req.body ? JSON.stringify(req.body) : '';
+}
+
+async function discord(req, res) {
+  const DC = require('./_lib/discord');
+  if (req.method !== 'POST') { res.status(405).end(); return; }
+  const corpo = await corpoCru(req);
+  if (!DC.assinaturaOk(req.headers['x-signature-ed25519'], req.headers['x-signature-timestamp'], corpo)) {
+    res.status(401).json({ error: 'assinatura' }); return;
+  }
+  let it;
+  try { it = JSON.parse(corpo); } catch { res.status(400).json({ error: 'json' }); return; }
+  if (it.type === 1) { res.status(200).json({ type: 1 }); return; }
+  let redis;
+  try { redis = getRedis(); } catch {
+    res.status(200).json({ type: 4, data: { content: '⚠ O site está sem banco agora. Tente de novo em instantes.', flags: 64 } }); return;
+  }
+  try { res.status(200).json(await DC.interacao(it, redis)); }
+  catch (e) { res.status(200).json({ type: 4, data: { content: '⚠ Deu erro: ' + String((e && e.message) || e).slice(0, 300), flags: 64 } }); }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const acao = (req.query && req.query.a) || '';
+  if (acao === 'discord') { await discord(req, res); return; }
   if (acao === 'escolher') {
     let r;
     try { r = getRedis(); } catch { paginaEscolha(res, false, 'Fora do ar', 'Tente de novo em instantes.'); return; }
@@ -402,6 +404,7 @@ module.exports = async (req, res) => {
     if (a === 'escolhas' && req.method === 'POST') { await escolhas(req, res, redis); return; }
     if (a === 'caixa_sync' && req.method === 'POST') { await caixaSync(req, res, redis); return; }
     if (a === 'aberturas' && req.method === 'GET') { await aberturas(req, res, redis); return; }
+    if (a === 'discord_sync' && req.method === 'POST') { res.status(200).json(await require('./_lib/discord').sincronizar(bodyOf(req), redis)); return; }
     res.status(400).json({ error: 'acao' });
   } catch (e) {
     res.status(500).json({ error: String((e && e.message) || e) });
