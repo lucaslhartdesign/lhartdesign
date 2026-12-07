@@ -476,6 +476,10 @@ h2 em{font-style:normal;color:var(--ac)}
     (appUrl ?
       '<section class="sec" id="app"><div class="wrap"><div class="app"><span class="eyebrow"><i></i>App</span>' +
       '<h2 style="margin-top:14px">' + T.appT + '</h2><p class="s">' + T.appS + '</p>' +
+      // 07/12/2026 — o Lucas: cardápio com 15 dias grátis e depois R$ 99/mês;
+      // o serviço de motoboy é cotado à parte. Só no Brasil (proposta em R$).
+      (c.m === 'R$' ? '<p class="s"><b>Cardápio: 15 dias grátis para testar, depois R$ 99 por mês.</b> ' +
+        'Se quiserem o serviço de motoboy, ele é cotado à parte.</p>' : '') +
       '<div class="app-bt"><a class="btn" href="' + esc(appUrl) + '" target="_blank" rel="noopener">📱 ' + T.appB + '</a>' +
       '<a class="btn g" target="_blank" rel="noopener" href="' + wa(T.appM.replace('{n}', c.n)) + '">' + T.appQ + '</a></div></div></div></section>' : '') +
     (hosp ?
