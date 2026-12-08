@@ -141,6 +141,36 @@ h2{font:400 clamp(36px,5.4vw,58px)/1 'Bebas Neue',sans-serif;margin:0}
 .cta{text-align:center;padding:34px 18px;border-radius:26px;background:radial-gradient(60% 90% at 50% 0%,#9184d933,transparent),#1c1e2e;border:1px solid #9184d955}
 .cta p{color:var(--mu);font-size:17px;margin:12px auto 24px;max-width:52ch;line-height:1.55}
 .fim{color:var(--mu);font-size:13px;text-align:center;padding:26px 16px 40px;border-top:1px solid var(--ln)}
+/* ── 08/12/2026: a calculadora de custos (bônus do painel), de exemplo e mexível */
+.bonus{display:inline-block;vertical-align:middle;margin-left:10px;padding:5px 12px;border-radius:99px;border:1px solid #4be39a66;background:#4be39a14;color:var(--gr);font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.calc .bx{padding:clamp(14px,3vw,22px);border-radius:22px;background:linear-gradient(160deg,#9184d91a,#1c1e2e 45%);border:1px solid #9184d955}
+.calc h3{margin:0 0 4px;font:400 28px/1 'Bebas Neue',sans-serif;letter-spacing:.02em}
+.calc .dica{margin:0 0 14px;color:var(--mu);font-size:14px;line-height:1.45}
+.calc table{width:100%;border-collapse:collapse;font-size:14px}
+.calc th{text-align:left;color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:0 4px 6px}
+.calc td{padding:5px 4px;vertical-align:middle;border-top:1px solid #ffffff10}
+.calc td.ct{text-align:right;white-space:nowrap;color:#d9dbe6;font-variant-numeric:tabular-nums}
+.calc .cp{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mu);font-size:13px}
+.calc input{width:76px;padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:#0f1019;color:var(--ink);font:600 15px Inter;font-variant-numeric:tabular-nums}
+.calc input:focus{outline:2px solid #b5abfc;outline-offset:1px}
+.calc .linhas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.calc label{display:grid;gap:5px;color:var(--mu);font-size:13px;font-weight:600}
+.calc label input{width:100%}
+.calc .tot{display:grid;gap:8px;margin:0 0 14px}
+.calc .tot div{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:#d9dbe6}
+.calc .tot div b{font-variant-numeric:tabular-nums}
+.calc .tot .forte{padding-top:8px;border-top:1px solid var(--ln);font-size:17px;color:#fff}
+.calc .selo{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:800;font-size:13px;margin-bottom:12px}
+.calc .s-ok{background:#4be39a22;color:var(--gr)}.calc .s-ap{background:#f2c66d22;color:#ffd98a}.calc .s-pr{background:#ff6b6b22;color:#ff8a8a}
+.calc .grande{padding:14px;border-radius:16px;background:#0f1019;border:1px solid var(--ln);margin-bottom:10px}
+.calc .grande small{display:block;color:var(--mu);font-size:13px}
+.calc .grande b{display:block;font-size:26px;margin-top:4px;font-variant-numeric:tabular-nums}
+.calc .app{font-size:14px;color:var(--mu);line-height:1.5;margin:0}
+.calc .app b{color:#ff8a8a}
+.calc-nota{margin:16px 0 0;color:var(--mu);font-size:14px;line-height:1.5;max-width:80ch}
+@media(max-width:560px){.calc input{width:64px;padding:8px}.calc td,.calc th{padding-left:2px;padding-right:2px}}
 .expirou{min-height:70vh;display:flex;align-items:center}
 .expirou h1{font-size:clamp(40px,6vw,64px)}
 @media(max-width:560px){
@@ -157,7 +187,7 @@ h2{font:400 clamp(36px,5.4vw,58px)/1 'Bebas Neue',sans-serif;margin:0}
 <nav class="menu" id="menu" aria-label="Partes da página"></nav>
 <a class="lang" id="trocaLang" href="#" hidden>EN</a><a class="btn wa" id="btnTopo" href="#">Falar com o Lucas</a></div></div>
 <main id="conteudo"></main>
-<div class="fim" id="rodape">Demonstração com pedidos de mentira e cardápio de exemplo · nada é cobrado · Lhart Design</div>
+<div class="fim" id="rodape">Demonstração com pedidos de mentira e cardápio de exemplo · nada é cobrado · o layout pode ser alterado se precisar · Lhart Design</div>
 
 <script>
 (function () {
@@ -223,14 +253,14 @@ h2{font:400 clamp(36px,5.4vw,58px)/1 'Bebas Neue',sans-serif;margin:0}
   document.title = c.nome + tr(' · app de pedidos — Lhart Design', ' · ordering app — Lhart Design');
   window.LH_NOME = c.nome;
 
-  var PARTES = [['mesa', tr('Pedido na mesa', 'Table ordering')], ['delivery', 'Delivery'], ['ganhos', tr('O que ganham', 'What you get')], ['duvidas', tr('Dúvidas', 'FAQ')], ['comecar', tr('Como começar', 'How to start')]];
+  var PARTES = [['mesa', tr('Pedido na mesa', 'Table ordering')], ['delivery', 'Delivery'], ['ganhos', tr('O que ganham', 'What you get')], ['custos', tr('Calculadora', 'Cost calculator')],['duvidas', tr('Dúvidas', 'FAQ')], ['comecar', tr('Como começar', 'How to start')]];
   document.getElementById('menu').innerHTML = PARTES.map(function (p) { return '<a href="#' + p[0] + '">' + p[1] + '</a>'; }).join('');
 
   var faq = EN ? [
     ['Do customers need to download an app?', 'No. The menu opens in the phone browser: from the QR Code on the table, by tapping the phone on the sticker, or from the link you send on WhatsApp and Instagram.'],
     ['Do you charge a commission per order?', 'No. There is no percentage on sales, and the payment for each order goes straight to ' + N + '’s account.'],
     ['How much does it cost?', 'I will give you the price directly, after seeing your menu and how many tables you have. Just message me on WhatsApp.'],
-    ['Will the menu look like this one?', 'No. This is a sample menu. Yours will have ' + N + '’s dishes, prices, photos and brand. If you are missing dish photos, we can take them.'],
+    ['Will the menu look like this one?', 'No. This is a sample menu. Yours will have ' + N + '’s dishes, prices, photos and brand. If you are missing dish photos, we can take them. The layout can also be changed if needed: colors, section order, whatever you want.'],
     ['Can I change prices and the menu later?', 'Yes. If a price changes or an item runs out, you update it in the dashboard and it applies instantly, at the table and for delivery.'],
     ['Do I need delivery drivers?', 'For delivery, yes: the driver is yours, and through the app they get the job and follow the route while the customer tracks the delivery. Table ordering needs none of that.'],
     ['What about tourists?', 'The menu opens in Portuguese, English and Spanish.'],
@@ -238,8 +268,8 @@ h2{font:400 clamp(36px,5.4vw,58px)/1 'Bebas Neue',sans-serif;margin:0}
   ] : [
     ['O cliente precisa baixar aplicativo?', 'Não. O cardápio abre no navegador do celular: pelo QR Code da mesa, encostando o celular no adesivo, ou pelo link que vocês mandam no WhatsApp e no Instagram.'],
     ['Vocês cobram comissão por pedido?', 'Não. Não tem porcentagem sobre as vendas, e o Pix de cada pedido cai direto na conta do ' + N + '.'],
-    ['Quanto custa?', 'O valor eu passo direto com vocês, depois de ver o cardápio e quantas mesas vocês têm. É só me chamar no WhatsApp.'],
-    ['O cardápio fica igual a este?', 'Não. Este é um cardápio de exemplo. O de vocês entra com os pratos, os preços, as fotos e a marca do ' + N + '. Se faltar foto dos pratos, a gente faz.'],
+    ['Quanto custa?', 'Vocês testam 15 dias grátis, sem compromisso. O valor certo a gente passa direto com vocês, depois de ver o cardápio e quantas mesas vocês têm. É só chamar no WhatsApp.'],
+    ['O cardápio fica igual a este?', 'Não. Este é um cardápio de exemplo. O de vocês entra com os pratos, os preços, as fotos e a marca do ' + N + '. Se faltar foto dos pratos, a gente faz. E o layout também pode ser alterado se precisar: cores, ordem das seções, o que vocês quiserem.'],
     ['Dá para mudar preço e cardápio depois?', 'Dá. Mudou o preço ou acabou um item, vocês atualizam no painel e vale na hora, na mesa e no delivery.'],
     ['Precisa de motoboy?', 'Para o delivery, sim: o motoboy é de vocês, e pelo app ele recebe a corrida e segue a rota, enquanto o cliente acompanha a entrega. Para o pedido na mesa não precisa de nada disso.'],
     ['E se o cliente for turista?', 'O cardápio abre em português, inglês e espanhol.'],
@@ -262,7 +292,7 @@ h2{font:400 clamp(36px,5.4vw,58px)/1 'Bebas Neue',sans-serif;margin:0}
     '<h1>' + tr('O app de pedidos do <em>' + N + '</em>', 'The ordering app for <em>' + N + '</em>') + '</h1>' +
     '<p class="lead">' + tr('O cardápio de vocês no celular do cliente. Ele pede <b>sentado na mesa</b> ou <b>de casa</b>, paga pelo Pix, e o pedido chega direto na cozinha.',
       'Your menu on the customer’s phone. They order <b>from the table</b> or <b>from home</b>, pay with Pix (Brazil’s instant payment), and the order goes straight to the kitchen.') + '</p>' +
-    '<ul class="selos"><li>' + tr('Sem comissão por pedido', 'No commission per order') + '</li><li>' + tr('Pix cai na conta de vocês', 'Pix goes to your account') + '</li><li>' + tr('Cliente não baixa aplicativo', 'No app to download') + '</li></ul>' +
+    '<ul class="selos"><li>' + tr('Sem comissão por pedido', 'No commission per order') + '</li><li>' + tr('Pix cai na conta de vocês', 'Pix goes to your account') + '</li><li>' + tr('Cliente não baixa aplicativo', 'No app to download') + '</li><li><a href="#custos" style="text-decoration:none">' + tr('Bônus: calculadora de custos', 'Bonus: cost calculator') + '</a></li></ul>' +
     '<div class="acoes-hero"><a class="btn" href="#mesa">' + tr('▶ Testar o app agora', '▶ Try the app now') + '</a>' +
     (c.proposta ? '<a class="btn g" href="' + esc(c.proposta) + '">📄 ' + tr('Ver a proposta com os planos', 'See the proposal and plans') + '</a>'
                 : '<a class="btn g" href="#comecar">' + tr('Como começar', 'How to start') + '</a>') + '</div>' +
@@ -299,6 +329,16 @@ h2{font:400 clamp(36px,5.4vw,58px)/1 'Bebas Neue',sans-serif;margin:0}
     '<div><i>📈</i><h4>' + tr('Pedido maior', 'Bigger orders') + '</h4><p>' + tr('O cardápio sugere bebida e sobremesa na hora de pedir.', 'The menu suggests a drink and dessert while ordering.') + '</p></div>' +
     '<div><i>🏷</i><h4>' + tr('A marca é de vocês', 'The brand is yours') + '</h4><p>' + tr('O cliente vê o nome, o cardápio e as fotos do ' + N + ', não de um aplicativo de terceiros.', 'Customers see ' + N + '’s name, menu and photos, not a third-party app’s.') + '</p></div>' +
     '</div></div></section>' +
+
+    // 08/12/2026 — o Lucas: a calculadora de custos do painel vai junto na página de amostra,
+    // para o dono ver como funciona. Exemplo do tipo de negócio dele; nada é salvo.
+    '<section class="sec" id="custos"><div class="wrap"><h2>' + tr('Calculadora de <em>custos</em>', 'Cost <em>calculator</em>') + '<span class="bonus">' + tr('bônus', 'bonus') + '</span></h2>' +
+    '<p class="s" style="margin-top:12px">' + tr('Junto com o app, o painel do ' + N + ' vem com uma calculadora de custos. Vocês lançam o que compram (com o peso ou a quantidade e o preço pago), a embalagem, a entrega e os custos do mês (aluguel, luz, água, funcionário...), e ela mostra <b>quanto cada produto custa de verdade, se dá lucro ou prejuízo e um preço sugerido</b>.',
+      'Along with the app, ' + N + '’s dashboard comes with a cost calculator. You enter what you buy (weight or quantity and the price paid), packaging, delivery and monthly costs (rent, power, water, staff...), and it shows <b>what each item really costs, whether it makes a profit or a loss, and a suggested price</b>.') + '</p>' +
+    '<div class="calc" id="calc"></div>' +
+    '<p class="calc-nota">' + tr('Os números acima são só um exemplo: mude à vontade, nada é salvo. No painel, vocês cadastram todos os produtos do cardápio e os insumos do jeito que vêm na nota.',
+      'The numbers above are just an example: change them freely, nothing is saved. In the dashboard you add every menu item and your ingredients just as they appear on the receipt.') + '</p>' +
+    '</div></section>' +
 
     '<section class="sec mais" id="clientes"><div class="wrap"><h2>' + tr('Além do app: <em>mais clientes</em> chegando', 'Beyond the app: <em>more customers</em> coming in') + '</h2>' +
     '<p class="s" style="margin-top:12px">' + tr('O app organiza o pedido. Para chegar mais gente até ele, a Lhart também cuida da divulgação:', 'The app organizes the orders. To bring more people to it, Lhart also takes care of promotion:') + '</p>' +
@@ -490,6 +530,109 @@ h2{font:400 clamp(36px,5.4vw,58px)/1 'Bebas Neue',sans-serif;margin:0}
             ['cozinha', '👨‍🍳', tr('Cozinha', 'Kitchen'), tr('O pedido chegou pago. Toque em “Preparar” e depois em “Pronto”.', 'The order arrived paid. Tap “Start” and then “Ready”.')],
             ['motoboy', '🛵', tr('Motoboy', 'Driver'), tr('Ative o GPS, aceite a corrida e toque em “Retirei o pedido”. O cliente vê no mapa.', 'Turn on GPS, accept the job and tap “I picked up the order”. The customer sees it on the map.')]]
   });
+
+  // ════ A calculadora de custos (08/12/2026) ════
+  // A mesma conta do painel (lhart-delivery app/custos.py): custo direto = ingredientes + embalagem
+  // + entrega; fixo por item = fixos do mês / itens vendidos; lucro = preço × (1 − taxas) − custo
+  // total; preço sugerido = custo total / (1 − taxas − margem). Exemplo pelo modelo do cardápio.
+  // Ingrediente: [pt, en, pacote, unidade do pacote, preço do pacote (R$), uso, unidade do uso].
+  var EXEMPLOS = {
+    'burger-neon': { p: ['X-Bacon', 'Bacon burger'], v: 34, emb: 1.8, it: [
+      ['Pão de hambúrguer', 'Burger bun', 12, 'un', 18, 1, 'un'], ['Carne moída', 'Ground beef', 1, 'kg', 45, 150, 'g'],
+      ['Queijo', 'Cheese', 1, 'kg', 42, 30, 'g'], ['Bacon', 'Bacon', 1, 'kg', 50, 40, 'g'], ['Molho da casa', 'House sauce', 1, 'l', 20, 20, 'ml']] },
+    'forno-a-lenha': { p: ['Pizza calabresa grande', 'Large pepperoni pizza'], v: 65, emb: 3.5, it: [
+      ['Farinha', 'Flour', 5, 'kg', 30, 300, 'g'], ['Molho de tomate', 'Tomato sauce', 1, 'l', 12, 120, 'ml'],
+      ['Mussarela', 'Mozzarella', 1, 'kg', 42, 250, 'g'], ['Calabresa', 'Pepperoni', 1, 'kg', 32, 150, 'g'], ['Orégano e azeite', 'Oregano and olive oil', 1, 'un', 1.5, 1, 'un']] },
+    'acai-tropical': { p: ['Açaí 500 ml', 'Açaí bowl 500 ml'], v: 24, emb: 1.6, it: [
+      ['Polpa de açaí', 'Açaí pulp', 10, 'kg', 180, 400, 'g'], ['Granola', 'Granola', 1, 'kg', 25, 40, 'g'],
+      ['Leite condensado', 'Condensed milk', 1, 'kg', 22, 30, 'g'], ['Banana', 'Banana', 1, 'kg', 7, 80, 'g']] },
+    'marmita-caseira': { p: ['Marmita de frango', 'Chicken lunch box'], v: 25, emb: 1.2, it: [
+      ['Arroz', 'Rice', 5, 'kg', 30, 200, 'g'], ['Feijão', 'Beans', 1, 'kg', 9, 150, 'g'],
+      ['Frango', 'Chicken', 1, 'kg', 22, 180, 'g'], ['Salada', 'Salad', 1, 'kg', 10, 80, 'g']] },
+    'sushi-zen': { p: ['Combo 20 peças', '20-piece combo'], v: 75, emb: 3, it: [
+      ['Arroz japonês', 'Sushi rice', 5, 'kg', 70, 300, 'g'], ['Salmão', 'Salmon', 1, 'kg', 85, 200, 'g'],
+      ['Alga nori', 'Nori', 50, 'un', 40, 3, 'un'], ['Cream cheese', 'Cream cheese', 1, 'kg', 45, 60, 'g']] },
+    'sabor-express': { p: ['X-Salada', 'Cheeseburger with salad'], v: 24, emb: 1.5, it: [
+      ['Pão', 'Bun', 12, 'un', 18, 1, 'un'], ['Carne moída', 'Ground beef', 1, 'kg', 45, 120, 'g'],
+      ['Queijo', 'Cheese', 1, 'kg', 42, 30, 'g'], ['Alface e tomate', 'Lettuce and tomato', 1, 'kg', 12, 50, 'g']] }
+  };
+  function montarCalc(caixa) {
+    if (!caixa) return;
+    var ex = EXEMPLOS[c.modelo] || EXEMPLOS['burger-neon'];
+    var F = EN ? 0.4 : 1;   // fora do Brasil, os valores em dólar (aproximados, é só exemplo)
+    var dinheiro = function (v) { return EN ? '$' + v.toFixed(2) : 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var num = function (v) { var x = parseFloat(String(v).replace(',', '.')); return isFinite(x) && x > 0 ? x : 0; };
+    var arred = function (v) { return Math.round(v * 100) / 100; };
+    var FATOR = { kg: 1000, g: 1, l: 1000, ml: 1, un: 1 };
+    var itens = ex.it.map(function (i) { return { n: EN ? i[1] : i[0], pac: i[2], up: i[3], pr: arred(i[4] * F), uso: i[5], uu: i[6] }; });
+    var cfg = { preco: arred(ex.v * F), emb: arred(ex.emb * F), ent: 0, fixos: 6000 * F, vendas: 1200, taxas: 8, margem: 30, app: 27 };
+
+    var linhas = itens.map(function (i, k) {
+      return '<tr><td>' + esc(i.n) + '</td>' +
+        '<td><span class="cp"><input inputmode="decimal" data-i="' + k + '" data-c="uso" value="' + i.uso + '" aria-label="' + esc(i.n) + ': ' + tr('quanto vai', 'amount used') + '">' + i.uu + '</span></td>' +
+        '<td><span class="cp">' + (EN ? '$' : 'R$') + '<input inputmode="decimal" data-i="' + k + '" data-c="pr" value="' + i.pr + '" aria-label="' + esc(i.n) + ': ' + tr('preço pago', 'price paid') + '">/ ' + i.pac + ' ' + i.up + '</span></td>' +
+        '<td class="ct" data-ct="' + k + '"></td></tr>';
+    }).join('');
+    var campo = function (id, rot, v) { return '<label>' + rot + '<input inputmode="decimal" data-g="' + id + '" value="' + v + '"></label>'; };
+    caixa.innerHTML =
+      '<div class="bx"><h3>' + tr('Ficha do ', 'Recipe card: ') + esc(EN ? ex.p[1] : ex.p[0]) + '</h3>' +
+      '<p class="dica">' + tr('Quanto vai de cada ingrediente em uma unidade e quanto vocês pagam na compra. Toque num número para mudar.', 'How much of each ingredient goes into one item, and what you pay for it. Tap a number to change it.') + '</p>' +
+      '<div style="overflow-x:auto"><table><tr><th>' + tr('Ingrediente', 'Ingredient') + '</th><th>' + tr('Vai', 'Uses') + '</th><th>' + tr('Preço pago', 'Price paid') + '</th><th style="text-align:right">' + tr('Custo', 'Cost') + '</th></tr>' + linhas + '</table></div>' +
+      '<div class="linhas">' + campo('preco', tr('Preço de venda', 'Selling price'), cfg.preco) + campo('emb', tr('Embalagem', 'Packaging'), cfg.emb) +
+        campo('ent', tr('Entrega (se paga)', 'Delivery cost (if any)'), cfg.ent) + campo('fixos', tr('Custos fixos do mês', 'Monthly fixed costs'), cfg.fixos) +
+        campo('vendas', tr('Itens vendidos por mês', 'Items sold per month'), cfg.vendas) + campo('taxas', tr('Taxa do cartão/Pix + imposto (%)', 'Card fee + tax (%)'), cfg.taxas) +
+        campo('margem', tr('Margem que querem (%)', 'Target margin (%)'), cfg.margem) + '</div></div>' +
+      '<div class="bx" aria-live="polite"><span class="selo" id="cxSelo"></span>' +
+      '<div class="tot"><div><span>' + tr('Ingredientes', 'Ingredients') + '</span><b id="cxIng"></b></div>' +
+      '<div><span>' + tr('Embalagem e entrega', 'Packaging and delivery') + '</span><b id="cxEmb"></b></div>' +
+      '<div><span>' + tr('Parte dos custos fixos', 'Share of fixed costs') + '</span><b id="cxFix"></b></div>' +
+      '<div><span>' + tr('Taxas sobre a venda', 'Fees on the sale') + '</span><b id="cxTax"></b></div>' +
+      '<div class="forte"><span>' + tr('Custo total por venda', 'Total cost per sale') + '</span><b id="cxTot"></b></div></div>' +
+      '<div class="grande"><small>' + tr('Lucro em cada venda', 'Profit on each sale') + '</small><b id="cxLuc"></b></div>' +
+      '<div class="grande"><small>' + tr('Preço sugerido', 'Suggested price') + ' <span id="cxMg"></span></small><b id="cxSug"></b></div>' +
+      '<p class="app" id="cxApp"></p></div>';
+
+    function conta() {
+      var ing = 0;
+      itens.forEach(function (i, k) {
+        var custo = i.pac > 0 ? i.pr * (i.uso * FATOR[i.uu]) / (i.pac * FATOR[i.up]) : 0;
+        ing += custo;
+        caixa.querySelector('[data-ct="' + k + '"]').textContent = dinheiro(custo);
+      });
+      var tx = cfg.taxas / 100, mg = cfg.margem / 100;
+      var fixo = cfg.vendas > 0 ? cfg.fixos / cfg.vendas : 0;
+      var total = ing + cfg.emb + cfg.ent + fixo;
+      var lucro = cfg.preco * (1 - tx) - total;
+      var sug = (1 - tx - mg) > 0.05 ? total / (1 - tx - mg) : 0;
+      var lucApp = cfg.preco * (1 - tx - cfg.app / 100) - total;
+      var pct = cfg.preco > 0 ? lucro / cfg.preco : 0;
+      document.getElementById('cxIng').textContent = dinheiro(ing);
+      document.getElementById('cxEmb').textContent = dinheiro(cfg.emb + cfg.ent);
+      document.getElementById('cxFix').textContent = dinheiro(fixo);
+      document.getElementById('cxTax').textContent = dinheiro(cfg.preco * tx);
+      document.getElementById('cxTot').textContent = dinheiro(total + cfg.preco * tx);
+      var luc = document.getElementById('cxLuc');
+      luc.textContent = dinheiro(lucro) + (cfg.preco > 0 ? '  (' + Math.round(pct * 100) + '%)' : '');
+      luc.style.color = lucro < 0 ? '#ff8a8a' : 'var(--gr)';
+      document.getElementById('cxSug').textContent = sug ? dinheiro(sug) : '—';
+      document.getElementById('cxMg').textContent = tr('(com ' + cfg.margem + '% de margem)', '(with a ' + cfg.margem + '% margin)');
+      var selo = document.getElementById('cxSelo');
+      if (!(cfg.preco > 0)) { selo.className = 'selo s-ap'; selo.textContent = tr('Coloque o preço de venda', 'Enter the selling price'); }
+      else if (lucro < 0) { selo.className = 'selo s-pr'; selo.textContent = tr('Prejuízo: cada venda tira dinheiro do caixa', 'Loss: every sale takes money out'); }
+      else if (pct < 0.10) { selo.className = 'selo s-ap'; selo.textContent = tr('Margem apertada', 'Tight margin'); }
+      else { selo.className = 'selo s-ok'; selo.textContent = tr('Dá lucro', 'Profitable'); }
+      document.getElementById('cxApp').innerHTML = cfg.preco > 0 ? tr('Vendendo o mesmo produto num app de delivery com ' + cfg.app + '% de comissão, sobrariam <b>' + dinheiro(lucApp) + '</b>. Pelo cardápio de vocês não tem comissão.',
+        'Selling the same item on a delivery app with a ' + cfg.app + '% commission would leave <b>' + dinheiro(lucApp) + '</b>. On your own menu there is no commission.') : '';
+    }
+    caixa.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.dataset.i) itens[+t.dataset.i][t.dataset.c] = num(t.value);
+      else if (t.dataset.g) cfg[t.dataset.g] = num(t.value);
+      conta();
+    });
+    conta();
+  }
+  montarCalc(document.getElementById('calc'));
 
   // A animação da mesa só sobe depois que o #mzscene existe e o nome está definido.
   var s = document.createElement('script'); s.src = '../mesa-anim.js?v=7'; document.body.appendChild(s);
