@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mundo Ofertas — grupo de descontos no WhatsApp</title>
+<meta name="description" content="Grupo grátis no WhatsApp com descontos da Amazon, Shopee, Magalu e Mercado Livre.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Mundo Ofertas — grupo de descontos no WhatsApp">
+<meta property="og:description" content="Descontos de até 90% da Amazon, Shopee, Magalu e Mercado Livre. Grátis.">
+<meta property="og:image" content="https://www.lhartdesign.com/ofertas/logo.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --preto: #000;
+    --laranja: #FF4500;
+    --amarelo: #FFE600;
+    --verde-preco: #00FF88;
+    --verde-wa: #25D366;
+    --branco: #fff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--preto); color: var(--branco); }
+  body { font-family: 'Inter', system-ui, sans-serif; min-height: 100svh; overflow-x: hidden; }
+
+  /* raios girando atrás do carimbo, como na abertura do vídeo */
+  .palco { position: relative; overflow: hidden; padding: 28px 20px 0; text-align: center; }
+  .raios { position: absolute; left: 50%; top: 330px; width: 1500px; height: 1500px; margin: -750px 0 0 -750px;
+           background: repeating-conic-gradient(from 0deg, #c40000 0deg 9deg, #ffb300 9deg 18deg);
+           animation: gira 14s linear infinite; z-index: 0; }
+  .sombra { position: absolute; inset: 0; z-index: 0;
+            background: radial-gradient(circle at 50% 330px, rgba(0,0,0,0) 0, rgba(0,0,0,.35) 160px, #000 420px); }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .palco > :not(.raios):not(.sombra) { position: relative; z-index: 1; }
+
+  .logo { width: 132px; height: 132px; border-radius: 50%; display: block; margin: 0 auto;
+          box-shadow: 0 0 0 4px var(--branco), 0 0 40px rgba(170,60,255,.85); }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(44px, 12vw, 64px); line-height: .95;
+       letter-spacing: .5px; margin-top: 18px; text-shadow: 0 4px 0 #000, 0 0 30px rgba(0,0,0,.8); }
+  .carimbo { display: inline-block; margin: 14px 0 6px; font-family: 'Bebas Neue', sans-serif; font-size: clamp(120px, 38vw, 190px);
+             line-height: 1; color: var(--amarelo); -webkit-text-stroke: 5px #c40000; transform: rotate(-7deg);
+             text-shadow: 0 10px 0 #6b0000, 0 0 60px rgba(255,230,0,.7); animation: bate .5s ease-out both; }
+  @keyframes bate { 0% { transform: scale(1.6) rotate(-7deg); opacity: 0; } 60% { transform: scale(.94) rotate(-7deg); opacity: 1; }
+                    100% { transform: scale(1) rotate(-7deg); } }
+  .sub { font-size: 18px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px #000, 0 0 18px #000; max-width: 30ch; margin: 4px auto 0; line-height: 1.4; }
+
+  .corpo { max-width: 460px; margin: 0 auto; padding: 30px 20px 150px; }
+  .lojas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .loja { border-radius: 14px; padding: 14px 10px; font-weight: 900; font-size: 17px; text-align: center; }
+  .amz { background: #232F3E; color: #FF9900; }
+  .shp { background: #EE4D2D; }
+  .mgl { background: #0086FF; }
+  .ml  { background: #FFE600; color: #2d3277; }
+
+  .como { margin-top: 30px; }
+  .como h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; color: var(--laranja); }
+  .como ol { list-style: none; counter-reset: passo; margin-top: 8px; }
+  .como li { counter-increment: passo; display: flex; gap: 14px; align-items: baseline; padding: 12px 0;
+             border-bottom: 1px solid #222; font-size: 16px; line-height: 1.45; color: #ddd; }
+  .como li::before { content: counter(passo); font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--verde-preco);
+                     min-width: 18px; }
+  .como strong { color: var(--branco); }
+  .nota { margin-top: 20px; font-size: 14px; color: #888; line-height: 1.5; }
+
+  /* botão fixo no rodapé: sempre à mão do polegar */
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+           background: linear-gradient(180deg, rgba(0,0,0,0), #000 35%); z-index: 10; }
+  .entrar { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 460px; margin: 0 auto;
+            background: var(--verde-wa); color: var(--branco); text-decoration: none; border-radius: 999px; padding: 18px 20px;
+            font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(37,211,102,.55); animation: pulsa 1.6s ease-in-out 1s infinite; }
+  .entrar svg { width: 30px; height: 30px; flex: none; }
+  .entrar:active { transform: scale(.97); }
+  .entrar:focus-visible { outline: 4px solid var(--amarelo); outline-offset: 4px; }
+  @keyframes pulsa { 0%,100% { box-shadow: 0 8px 30px rgba(37,211,102,.55); } 50% { box-shadow: 0 8px 46px rgba(37,211,102,.95); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .raios, .entrar, .carimbo { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="palco">
+    <div class="raios" aria-hidden="true"></div>
+    <div class="sombra" aria-hidden="true"></div>
+    <img class="logo" src="logo.webp" alt="Mundo Ofertas" width="132" height="132">
+    <h1>Pare de pagar<br>preço cheio</h1>
+    <div class="carimbo" aria-label="até 90% de desconto">-90%</div>
+    <p class="sub">As melhores promoções do dia chegam direto no seu WhatsApp. Grátis.</p>
+  </header>
+
+  <main class="corpo">
+    <div class="lojas" aria-label="Lojas que acompanhamos">
+      <div class="loja amz">Amazon</div>
+      <div class="loja shp">Shopee</div>
+      <div class="loja mgl">Magalu</div>
+      <div class="loja ml">Mercado Livre</div>
+    </div>
+
+    <section class="como">
+      <h2>Como funciona</h2>
+      <ol>
+        <li><span>Toque em <strong>Entrar no grupo</strong> e o WhatsApp abre.</span></li>
+        <li><span>Confirme a entrada no grupo Mundo Ofertas.</span></li>
+        <li><span>Receba as ofertas com o link da loja e compre só o que quiser.</span></li>
+      </ol>
+    </section>
+
+    <p class="nota">Só os administradores postam, então o grupo não vira bagunça. Você pode sair quando quiser.</p>
+  </main>
+
+  <div class="barra">
+    <a class="entrar" href="https://chat.whatsapp.com/JtBbOQ2qnA82hPxIcZWWCQ" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 15.9c0 2.3.6 4.5 1.7 6.4L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.8 13-12.9S23.2 3 16 3zm0 23.6c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.9 21.9 26.6 16 26.6zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+      Entrar no grupo
+    </a>
+  </div>
+</body>
+</html>
