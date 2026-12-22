@@ -11,7 +11,12 @@ module.exports = `<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#161826">
-<title>Caixa no celular</title>
+<title>Sniper Leads</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sniper">
 <style>
 :root{--bg:#161826;--card:#1f2235;--card2:#262a40;--linha:#2f3450;--txt:#f1f1f5;--fraco:#a3a7ba;
 --verde:#4be39a;--verde-tx:#0d1a13;--azul:#7aa7ff;--amarelo:#ffcf5c;--vermelho:#ff6b6b;--roxo:#b58cff}
@@ -69,17 +74,23 @@ button.b:disabled{opacity:.5}
 .seg button{flex:1;min-height:44px;border:1px solid var(--linha);background:transparent;color:var(--fraco);border-radius:12px;font:700 14px system-ui}
 .seg button.ativo{background:var(--verde);color:var(--verde-tx);border-color:var(--verde)}
 .link{display:block;margin-top:8px;color:var(--azul);word-break:break-all;font-weight:700}
-.toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--txt);color:var(--bg);padding:13px 16px;border-radius:14px;font-weight:700;text-align:center;transform:translateY(150%);transition:transform .25s;z-index:9}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--txt);color:var(--bg);padding:13px 16px;border-radius:14px;font-weight:700;text-align:center;transform:translateY(calc(100% + 60px));transition:transform .25s;z-index:9}
 .toast.v{transform:none}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
-.log{max-height:340px;overflow:auto;font:12px/1.45 ui-monospace,Consolas,monospace;color:var(--fraco)}.log .linha{padding:3px 0;border-bottom:1px solid var(--linha)}.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0}.num{background:var(--card2);border-radius:10px;padding:8px 10px}.num b{display:block;font-size:20px}.num span{color:var(--fraco);font-size:12px}</style>
+.log{max-height:340px;overflow:auto;font:12px/1.45 ui-monospace,Consolas,monospace;color:var(--fraco)}.log .linha{padding:3px 0;border-bottom:1px solid var(--linha)}.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0}.num{background:var(--card2);border-radius:10px;padding:8px 10px}.num b{display:block;font-size:20px}.num span{color:var(--fraco);font-size:12px}
+.est{display:flex;align-items:center;gap:12px}.est .n{font-size:30px;font-weight:800;line-height:1;min-width:52px}
+.est .q{flex:1;min-width:0}.sw{width:54px;height:32px;border:0;border-radius:99px;background:var(--linha);position:relative;flex:none;cursor:pointer}
+.sw:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw.on{background:var(--verde)}.sw.on:after{transform:translateX(22px)}.sw.vai{opacity:.5}
+.lin{display:block;width:100%;text-align:left;background:var(--card2);border:0;border-radius:12px;color:var(--txt);padding:10px 12px;margin-top:8px;font:14px/1.4 system-ui}
+.lin b{display:block;font-size:15px}.lin span{color:var(--fraco);word-break:break-word}</style>
 </head>
 <body>
 <header>
-  <div class="topo"><h1>📥 Caixa</h1><span id="pc" class="pc">…</span></div>
+  <div class="topo"><h1>Sniper Leads</h1><span id="pc" class="pc">…</span></div>
   <div class="sub" id="sub">Carregando…</div>
   <div class="agora" id="agora"></div>
-  <div class="chips"><button class="chip ativo" data-f="espera">Esperando você</button><button class="chip" data-f="todos">Todas</button><button class="chip" data-f="painel">⚙️ Painel</button></div>
+  <div class="chips"><button class="chip ativo" data-f="esteira">Esteira</button><button class="chip" data-f="espera">Esperando você</button><button class="chip" data-f="todos">Todas</button><button class="chip" data-f="painel">⚙️ Painel</button></div>
 </header>
 <main id="lista"><div class="vazio">Carregando…</div></main>
 <div class="toast" id="toast"></div>
@@ -87,9 +98,10 @@ button.b:disabled{opacity:.5}
 (function(){
 var K=new URLSearchParams(location.search).get('k')||'';
 var API='/api/ops?k='+encodeURIComponent(K)+'&a=';
-var filtro='espera', dados=null, resultados={}, meus={}, abertas={}, rascunhos={}, escrevendo={}, emails={};
+var filtro='esteira', dados=null, resultados={}, meus={}, abertas={}, rascunhos={}, escrevendo={}, emails={};
 var pag={tipo:'jogos',nome:'',idioma:'pt'};
 try{meus=JSON.parse(localStorage.getItem('caixa_meus')||'{}')||{}}catch(e){meus={}}
+var mf=document.createElement('link');mf.rel='manifest';mf.href=API+'caixa_manifesto';document.head.appendChild(mf);
 function salvar(){try{localStorage.setItem('caixa_meus',JSON.stringify(meus))}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('v');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('v')},2600)}
@@ -98,9 +110,9 @@ function horas(h){if(!h)return'';var t=h<1?Math.round(h*60)+' min':(h<48?Math.ro
 function quando(ms){var d=new Date(ms);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function estado(){return(dados&&dados.dados&&dados.dados.estado)||{}}
 var NOMES={enviar:'Resposta',escrever:'Sua resposta',material:'Material do app',rascunhar:'Nova resposta da IA',descartar:'Descarte',
-  email:'E-mail',recusar:'Recusou',buscar:'Busca de clientes',pagina:'Página',piloto:'Piloto automático',atendente:'Atendente'};
+  email:'E-mail',recusar:'Recusou',buscar:'Busca de clientes',pagina:'Página',piloto:'Piloto automático',atendente:'Atendente',chave:'Chave',conteudo:'Conteúdo',controle:'Pedido',procurar:'Procura',proposta:'Proposta',busca_livre:'Busca'};
 var FEITO={enviar:'enviada',escrever:'enviada',material:'gerado e enviado',rascunhar:'escrita. Ela aparece aqui em instantes.',descartar:'feito',
-  email:'enviado',recusar:'marcado',buscar:'começou',pagina:'pronta',piloto:'feito',atendente:'trocado'};
+  email:'enviado',recusar:'marcado',buscar:'começou',pagina:'pronta',piloto:'feito',atendente:'trocado',chave:'trocada',conteudo:'aprovado',proposta:'enviada'};
 
 function ultimoDe(filtroFn){
   var ultimo=null;
@@ -111,7 +123,7 @@ function ultimoDe(filtroFn){
 function caixaEstado(ultimo){
   if(!ultimo)return'';
   var r=resultados[ultimo.id];var nome=NOMES[ultimo.acao]||'Pedido';
-  if(!r)return'<div class="estado fila">⏳ '+nome+' na fila. O PC pega em até 20 s.</div>';
+  if(!r)return'<div class="estado fila">⏳ '+nome+' na fila. '+(pcLigado()?'O PC pega em até 20 s.':'O PC está desligado: sai assim que ele ligar.')+'</div>';
   if(r.espera)return'<div class="estado fila">⏳ '+nome+' esperando o navegador do PC terminar o que está fazendo.</div>';
   if(r.ok){
     var extra='';
@@ -163,6 +175,26 @@ function card(i){
   return h;
 }
 
+function pcLigado(){return!!(dados&&dados.vivo&&(dados.agora-dados.vivo)<90000)}
+function esteiraTela(){
+  var e=estado().esteira;
+  if(!e||!e.colunas)return'<div class="vazio">A Esteira aparece aqui quando o programa abrir no PC.</div>';
+  var h='';
+  e.colunas.forEach(function(c){
+    h+='<div class="card" data-p=""><div class="est"><div class="n">'+esc(c.numero)+'</div><div class="q"><div class="nome">'+esc(c.titulo)+'</div><div class="meta">'+esc(c.sub)+'</div></div>';
+    if(c.chave){var u=ultimoDe(function(m){return m.acao==='chave'&&m.tipo===c.chave});var vai=u&&!resultados[u.id];
+      h+='<button class="sw'+(c.ligada?' on':'')+(vai?' vai':'')+'" role="switch" aria-checked="'+(c.ligada?'true':'false')+'" aria-label="Automático: '+esc(c.titulo)+'" data-acao="chave" data-tipo="'+esc(c.chave)+'" data-v="'+(c.ligada?'desligar':'ligar')+'"></button>'}
+    h+='</div>';
+    (c.linhas||[]).forEach(function(l){h+='<button class="lin" data-acao="ver_cliente" data-v="'+esc(l.phone||'')+'"><b>'+esc(l.nome)+'</b><span>'+esc(l.texto)+'</span></button>'});
+    if(c.chave)h+=caixaEstado(ultimoDe(function(m){return m.acao==='chave'&&m.tipo===c.chave}));
+    h+='</div>'});
+  if(e.posts&&e.posts.length){var falta=e.posts.filter(function(p){return p.status==='sugerido'}).length;
+    h+='<div class="card" data-p=""><div class="nome">Instagram da LH</div>';
+    e.posts.forEach(function(p){h+='<div class="linha"><b>'+esc(p.quando)+'</b> · '+esc(p.titulo)+' · '+esc(p.status)+'</div>'});
+    if(falta)h+='<div class="botoes"><button class="b prim" data-acao="conteudo" data-tipo="aprovar">Aprovar a semana ('+falta+')</button></div>';
+    h+='<div class="nota">Aprovar só marca o plano. A postagem continua no PC.</div>'+doPainel(['conteudo'])+'</div>'}
+  return h;
+}
 var proc='';var bl={ramo:'',cidade:'',pais:'br'};
 function num(v,rot){return'<div class="num"><b>'+(v==null?'—':esc(String(v)))+'</b><span>'+esc(rot)+'</span></div>'}
 function doPainel(acoes){return caixaEstado(ultimoDe(function(m){return!m.phone&&acoes.indexOf(m.acao)>=0}))}
@@ -210,7 +242,7 @@ function desenhar(){
   if(!dados)return;
   var itens=(dados.dados&&dados.dados.itens)||[];
   var lista=filtro==='espera'?itens.filter(function(i){return i.esperando}):itens;
-  var pcOn=dados.vivo&&(dados.agora-dados.vivo)<90000;
+  var pcOn=pcLigado();
   var pc=document.getElementById('pc');
   pc.className='pc '+(pcOn?'on':'off');
   pc.textContent=pcOn?'🟢 PC ligado':'🔴 PC desligado'+(dados.vivo?' desde '+quando(dados.vivo):'');
@@ -221,6 +253,7 @@ function desenhar(){
   var el=document.getElementById('lista');
   if(editando())return; // não apaga o que você está digitando
   if(filtro==='painel'){el.innerHTML=painel();return}
+  if(filtro==='esteira'){el.innerHTML=esteiraTela();return}
   el.innerHTML=lista.length?lista.map(card).join(''):'<div class="vazio">'+(filtro==='espera'?'Ninguém esperando você agora. 🎉':'Nenhuma conversa nos últimos dias.')+'</div>';
 }
 
@@ -236,11 +269,12 @@ function mandar(item,acao,extra){
   return fetch(API+'caixa_cmd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
     .then(function(r){return r.json()}).then(function(j){
       if(!j||!j.ok)throw new Error((j&&j.error)||'falhou');
-      meus[j.id]={phone:item?item.phone:'',acao:acao,em:Date.now()};salvar();
-      toast('Pedido enviado ao PC');desenhar();
+      meus[j.id]={phone:item?item.phone:'',acao:acao,tipo:(extra&&extra.tipo)||'',em:Date.now()};salvar();
+      toast(pcLigado()?'Pedido enviado ao PC':'Guardado: sai quando o PC ligar');desenhar();
     }).catch(function(e){toast('Não deu: '+e.message)});
 }
 
+function marcarChip(){document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('ativo',c.getAttribute('data-f')===filtro)})}
 function painelClique(b,acao){
   var tipo=b.getAttribute('data-tipo');
   if(acao==='pag_tipo'){pag.tipo=tipo;if(tipo==='app'&&pag.idioma==='es')pag.idioma='pt';desenhar();return}
@@ -250,6 +284,10 @@ function painelClique(b,acao){
     if(!confirm('Buscar "'+r1+'" em '+c1+' e mandar a 1ª mensagem para quem a busca pegar?'))return;mandar(null,'busca_livre',{nome:r1,texto:c1,tipo:p1});return}
   if(acao==='controle'){var q={pausar:'Pausar tudo? O que está no meio termina e nada novo começa.',retomar:'Retomar o programa?',ler:'Ler as conversas agora?',cobrar:'Cobrar agora quem não respondeu?',disparar:'Mandar a 1ª mensagem para os leads novos selecionados?'}[tipo];if(!confirm(q))return;mandar(null,'controle',{tipo:tipo});return}
   if(acao==='piloto'){if(!confirm(tipo==='ligar'?'Ligar o piloto automático? Ele responde, cobra e manda a 1ª mensagem sozinho.':'Desligar o piloto automático?'))return;mandar(null,'piloto',{tipo:tipo});return}
+  if(acao==='ver_cliente'){var tel=b.getAttribute('data-v');filtro='todos';marcarChip();desenhar();
+    var alvo=tel&&document.querySelector('.card[data-p="'+CSS.escape(tel)+'"]');if(alvo)alvo.scrollIntoView({block:'start'});else toast('Esta conversa está só no PC');window.scrollBy(0,-140);return}
+  if(acao==='chave'){var lg=b.getAttribute('data-v');if(!confirm((lg==='ligar'?'Ligar':'Desligar')+' o automático desta parte?'))return;mandar(null,'chave',{tipo:tipo,texto:lg});return}
+  if(acao==='conteudo'){if(!confirm('Aprovar os posts sugeridos desta semana?'))return;mandar(null,'conteudo',{tipo:tipo});return}
   if(acao==='atendente'){var t={desligado:'Desligar o atendente?',sombra:'Atendente escreve e espera você aprovar?',ligado:'Atendente responde sozinho o que é seguro?'}[tipo];if(!confirm(t))return;mandar(null,'atendente',{tipo:tipo});return}
   if(acao==='buscar'){if(!confirm('Buscar "'+b.textContent.trim()+'" e mandar a 1ª mensagem para quem a busca pegar?'))return;mandar(null,'buscar',{tipo:tipo});return}
   if(acao==='pagina'){var nm=(document.querySelector('input[data-campo="pag_nome"]')||{}).value||'';nm=nm.trim();
@@ -264,7 +302,7 @@ document.addEventListener('click',function(ev){
   if(acao==='copiar'){var v=b.getAttribute('data-v');if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){toast('Link copiado')},function(){toast('Não consegui copiar')});return}
   if(acao==='compartilhar'){var v2=b.getAttribute('data-v');if(navigator.share)navigator.share({url:v2}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(v2).then(function(){toast('Link copiado')});return}
   var c=b.closest('.card');
-  if(filtro==='painel'||(c&&c.getAttribute('data-p')==='')){painelClique(b,acao);return}
+  if(filtro==='painel'||filtro==='esteira'||(c&&c.getAttribute('data-p')==='')){painelClique(b,acao);return}
   if(!c)return;
   var phone=c.getAttribute('data-p');
   var item=((dados&&dados.dados&&dados.dados.itens)||[]).filter(function(i){return i.phone===phone})[0];if(!item)return;

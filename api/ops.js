@@ -10,6 +10,7 @@ const tls = require('tls');
 const { getRedis } = require('./_lib/redis');
 const { bodyOf, clean, limited } = require('./_lib/util');
 const { token: tgToken, tg, chatId: tgChatId } = require('./_lib/telegram');
+const TGC = require('./_lib/tg_caixa');
 
 const APP = 'https://delivery.lhartdesign.com';
 const CHECAGENS = [
@@ -54,11 +55,16 @@ function diasDoCertificado(host) {
   });
 }
 
-async function avisar(redis, texto, urgente) {
+// `economizar` (22/12/2026): o CallMeBot tem cota curta; se o Telegram entregou, ele fica quieto.
+async function avisar(redis, texto, urgente, economizar) {
   const tarefas = [];
   if (tgToken()) {
     const dest = await tgChatId(redis);
-    if (dest) tarefas.push(tg('sendMessage', { chat_id: dest, text: texto, disable_web_page_preview: true }));
+    if (dest) {
+      const envio = tg('sendMessage', { chat_id: dest, text: texto, disable_web_page_preview: true });
+      if (economizar) { const r = await envio; if (r && r.ok) return true; }
+      else tarefas.push(envio);
+    }
   }
   const cmb = require('./_lib/callmebot');
   if (urgente && cmb.ligado()) {
@@ -151,7 +157,9 @@ async function alerta(req, res, redis) {
   if (!id || !texto) { res.status(400).json({ error: 'dados' }); return; }
   if (await limited(redis, 'rl:ops:alerta', 60, 3600)) { res.status(429).json({ error: 'limite' }); return; }
   const tok = crypto.randomBytes(12).toString('base64url');
-  await redis.set('alerta:' + tok, JSON.stringify({ id: id, n: opcoes.length }), { ex: 86400 * 3 });
+  await redis.set('alerta:' + tok, JSON.stringify({ id: id, n: opcoes.length, phone: clean(b.phone, 40), nome: clean(b.nome, 80) }), { ex: TGC.VIDA });
+  // 22/12/2026 — no Telegram vai com botões; o WhatsApp (CallMeBot) só se ele falhar.
+  if (tgToken() && await TGC.mandarAlerta(redis, tok, texto, opcoes, !!b.phone)) { res.status(200).json({ ok: true, enviado: true, tok: tok, por: 'telegram' }); return; }
   var corpo = texto;
   opcoes.forEach(function (o, i) {
     corpo += '\n\n' + (i + 1) + ') ' + o + '\n👉 Enviar a ' + (i + 1) + ': ' + SITE + '/r/' + tok + '/' + (i + 1);
@@ -187,17 +195,16 @@ async function escolher(req, res, redis) {
     return;
   }
   // Um toque só: o link morre ao ser usado (não manda duas vezes a mesma resposta).
-  const primeiro = await redis.set('alerta:usado:' + tok, '1', { ex: 86400 * 3, nx: true });
+  const primeiro = await redis.set('alerta:usado:' + tok, '1', { ex: TGC.VIDA, nx: true });
   if (!primeiro) { paginaEscolha(res, false, 'Você já escolheu', 'A resposta deste aviso já foi escolhida. O programa envia (ou já enviou) e te avisa aqui.'); return; }
   await redis.rpush('alerta:escolhas', JSON.stringify({ id: dados.id, n: n, em: Date.now() }));
-  await redis.expire('alerta:escolhas', 86400 * 3);
+  await redis.expire('alerta:escolhas', TGC.VIDA);
   paginaEscolha(res, true, 'Opção ' + n + ' escolhida', 'O programa envia para o cliente em até 1 minuto (com ele aberto) e te confirma no celular.');
 }
 
 async function escolhas(req, res, redis) {
-  const lista = (await redis.lrange('alerta:escolhas', 0, 49)) || [];
-  if (lista.length) await redis.ltrim('alerta:escolhas', lista.length, -1);
-  res.status(200).json({ ok: true, escolhas: lista.map(function (x) { return typeof x === 'string' ? JSON.parse(x) : x; }) });
+  const lista = await TGC.levar(redis, 'alerta:escolhas', (e) => e.id + '|' + e.em, bodyOf(req), 50);
+  res.status(200).json({ ok: true, escolhas: lista });
 }
 
 // ── Caixa no celular (20/11/2026) ───────────────────────────────────────────
@@ -211,12 +218,12 @@ async function escolhas(req, res, redis) {
 const CAIXA_HTML = require('./_lib/caixa_html');
 const CAIXA_ACOES = ['enviar', 'material', 'escrever', 'rascunhar', 'descartar',
   // 21/11/2026: e-mail, recusou (motivo), buscar clientes, criar página, piloto e atendente
-  'email', 'recusar', 'buscar', 'pagina', 'piloto', 'atendente', 'controle', 'procurar', 'proposta', 'busca_livre'];
+  'email', 'recusar', 'buscar', 'pagina', 'piloto', 'atendente', 'controle', 'procurar', 'proposta', 'busca_livre',
+  // 22/12/2026: a Esteira no celular (chaves das colunas e aprovar o conteúdo)
+  'chave', 'conteudo'];
 
 function chaveCaixa() {
-  const k = String(process.env.OPS_KEY || '');
-  if (k.length < 16) return '';
-  return crypto.createHmac('sha256', k).update('caixa-celular').digest('base64url').slice(0, 32);
+  return TGC.chaveCaixa();
 }
 
 function caixaOk(req) {
@@ -244,9 +251,8 @@ async function caixaSync(req, res, redis) {
     if (v.length < 200000) tarefas.push(redis.set('caixa:res', v, { ex: 86400 * 2 }));
   }
   await Promise.all(tarefas);
-  const lista = (await redis.lrange('caixa:cmds', 0, 19)) || [];
-  if (lista.length) await redis.ltrim('caixa:cmds', lista.length, -1);
-  res.status(200).json({ ok: true, cmds: lista.map(lido).filter(Boolean) });
+  const lista = await TGC.levar(redis, 'caixa:cmds', (c) => String(c.id), b, 20);
+  res.status(200).json({ ok: true, cmds: lista });
 }
 
 async function caixaDados(req, res, redis) {
@@ -268,7 +274,7 @@ async function caixaCmd(req, res, redis) {
     rascunho_id: parseInt(b.rascunho_id || '0', 10) || null, em: Date.now(),
   };
   await redis.rpush('caixa:cmds', JSON.stringify(cmd));
-  await redis.expire('caixa:cmds', 86400);
+  await redis.expire('caixa:cmds', TGC.VIDA);
   res.status(200).json({ ok: true, id: cmd.id });
 }
 
@@ -277,6 +283,17 @@ function caixaPagina(res) {
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.status(200).end(CAIXA_HTML);
+}
+
+// 22/12/2026 — a página vira app na tela do celular (o link com a chave é o início).
+function caixaManifesto(req, res) {
+  res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+  res.status(200).end(JSON.stringify({
+    name: 'Sniper Leads', short_name: 'Sniper', lang: 'pt-BR', display: 'standalone',
+    start_url: '/caixa?k=' + encodeURIComponent(String(req.query.k || '')), scope: '/',
+    background_color: '#161826', theme_color: '#161826',
+    icons: [{ src: '/assets/favicon.png', sizes: '256x256', type: 'image/png' }, { src: '/assets/logo.png', sizes: '1080x1080', type: 'image/png' }],
+  }));
 }
 
 // ── Quem abriu a proposta (26/11/2026) ─────────────────────────────────────
@@ -372,9 +389,10 @@ module.exports = async (req, res) => {
     catch (e) { res.status(500).json({ error: String((e && e.message) || e) }); }
     return;
   }
-  if (acao === 'caixa' || acao === 'caixa_dados' || acao === 'caixa_cmd') {
+  if (acao === 'caixa' || acao === 'caixa_manifesto' || acao === 'caixa_dados' || acao === 'caixa_cmd') {
     if (!caixaOk(req)) { paginaEscolha(res, false, 'Link sem permissão', 'Abra pelo link que o programa mandou no seu WhatsApp/Telegram.'); return; }
     if (acao === 'caixa') { caixaPagina(res); return; }
+    if (acao === 'caixa_manifesto') { caixaManifesto(req, res); return; }
     let r;
     try { r = getRedis(); } catch { res.status(503).json({ error: 'indisponivel' }); return; }
     try {
@@ -396,7 +414,7 @@ module.exports = async (req, res) => {
       const texto = clean(b.texto, 600).trim();
       if (!texto) { res.status(400).json({ error: 'texto' }); return; }
       if (await limited(redis, 'rl:ops:aviso', 40, 3600)) { res.status(429).json({ error: 'limite' }); return; }
-      const enviado = await avisar(redis, '📣 ' + texto, !!b.urgente);
+      const enviado = await avisar(redis, '📣 ' + texto, !!b.urgente, true);
       res.status(200).json({ ok: true, enviado });
       return;
     }
