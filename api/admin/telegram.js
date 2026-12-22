@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
       const me = await tg('getMe');
       if (!me.ok) { res.status(400).json({ error: 'O Telegram recusou o token: ' + (me.description || 'confira o TELEGRAM_BOT_TOKEN') }); return; }
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
-      const w = await tg('setWebhook', { url: 'https://' + host + '/api/telegram', secret_token: webhookSecret(), allowed_updates: ['message'], drop_pending_updates: true });
+      const w = await tg('setWebhook', { url: 'https://' + host + '/api/telegram', secret_token: webhookSecret(), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true });
       if (!w.ok) { res.status(400).json({ error: 'Não consegui ligar o bot: ' + (w.description || 'erro') }); return; }
       const code = crypto.randomBytes(8).toString('hex');
       await redis.set('telegram:code', code, { ex: 600 });

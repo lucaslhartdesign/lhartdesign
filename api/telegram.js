@@ -12,6 +12,8 @@ module.exports = async (req, res) => {
   const ok = dado.length === esperado.length && crypto.timingSafeEqual(Buffer.from(dado), Buffer.from(esperado));
   if (!ok) { res.status(403).end(); return; }
   const upd = bodyOf(req);
+  try { if (await require('./_lib/tg_caixa').tratar(upd, getRedis())) { res.status(200).json({ ok: true }); return; } }
+  catch (e) { console.error('tg_caixa', e && e.message); if (upd && upd.callback_query) { res.status(200).json({ ok: true }); return; } }
   const msg = upd && upd.message;
   if (!msg || !msg.chat || msg.chat.type !== 'private') { res.status(200).json({ ok: true }); return; }
   const texto = String(msg.text || '').trim();
