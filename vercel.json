@@ -11,6 +11,10 @@
     {
       "source": "/caixa",
       "destination": "/api/ops?a=caixa"
+    },
+    {
+      "source": "/api/boxlivre",
+      "destination": "/api/ops?a=boxlivre"
     }
   ]
 }

@@ -372,6 +372,8 @@ async function discord(req, res) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const acao = (req.query && req.query.a) || '';
+  // Box Livre (agenda de lava-rápido e oficina): /api/boxlivre chega aqui pelo vercel.json; tem login próprio
+  if (acao === 'boxlivre') { await require('./_lib/boxlivre')(req, res); return; }
   if (acao === 'discord') { await discord(req, res); return; }
   if (acao === 'escolher') {
     let r;
