@@ -20,7 +20,7 @@ LH.add([
   ["Adicional", "Add-on", "Adicional"],
   ["e/ou", "and/or", "y/o"],
   ["Você pode contratar só o cardápio, um adicional ou os dois. Valores sob consulta.", "You can get just the menu, one add-on or both. Pricing on request.", "Puedes contratar solo el menú, un adicional o ambos. Precios a consultar."],
-  ["Pedido na Mesa", "Table Ordering", "Pedido en Mesa"],
+  ["Pedido na Mesa", "Table Ordering", "Pedido en Mesa"], ["Lava-rápido e Oficina", "Car wash & Garage", "Lavado y Taller"],
   ["Pedido na mesa →", "Table ordering →", "Pedido en la mesa →"],
   ["Adicional · Pedido na mesa", "Add-on · Order at the table", "Adicional · Pedido en la mesa"],
   ["O mesmo cardápio online que você já usa, agora também na mesa do salão.", "The same online menu you already use, now also at the dining-room table.", "El mismo menú online que ya usas, ahora también en la mesa del salón."],

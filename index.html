@@ -8,7 +8,7 @@
 <meta property="og:title" content="Lhart Design"><meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="i18n-pages.js"></script><script src="i18n-portal.js"></script>
+<script src="i18n-pages.js"></script><script src="i18n-portal.js?v=2"></script>
 <style>
 :root{--bg:#161826;--p:#1c1e2e;--p2:#232532;--ln:#34374a;--gold:#9184d9;--gold2:#d2cefd;--ink:#e9e9ed;--mu:#9397ab;--band:#262a60;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:auto;padding:0 24px}
 .nav{position:sticky;top:0;z-index:30;background:rgba(22,24,38,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.nav img{height:34px;width:auto}.nav .l{display:flex;gap:24px;color:var(--mu);font-size:14.5px;font-weight:500;align-items:center}.nav .l a:hover,.nav .l a.on{color:var(--gold2)}
+.nav img{height:34px;width:auto}.nav .l{display:flex;gap:20px;color:var(--mu);font-size:14px;font-weight:500;align-items:center;white-space:nowrap}.nav .l a:hover,.nav .l a.on{color:var(--gold2)}
 .langsw{display:flex;border:1px solid var(--ln);border-radius:99px;padding:3px;background:var(--p)}.langsw button{border:0;background:none;color:var(--mu);padding:5px 11px;border-radius:99px;font:700 12px Inter;letter-spacing:.05em}.langsw button[aria-current="true"]{background:var(--gold);color:#161826}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:8px;font-weight:500;padding:13px 24px;transition:.25s}
 .btn:hover{background:color-mix(in srgb,var(--gold) 22%,transparent);box-shadow:0 0 0 1px #b5abfc66,0 0 28px #9184d955;color:#fff}
@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .kick{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--ln);border-radius:99px;padding:6px 16px;background:var(--p)}
 h1{font:500 clamp(36px,6.4vw,68px)/1.06 Inter,sans-serif;letter-spacing:-.02em;margin:6px auto 16px;max-width:22ch;text-wrap:balance;color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.5)}
 .lead{color:#dfe0ee;max-width:62ch;margin:0 auto;font-size:18px;text-shadow:0 1px 18px rgba(0,0,0,.55)}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 0 20px;margin-top:-64px;position:relative;z-index:4}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:0 0 20px;margin-top:-64px;position:relative;z-index:4}
 .door{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--p),#191b2a);border:1px solid var(--ln);border-radius:20px;padding:28px;transition:.3s;position:relative;overflow:hidden}
 .door::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#e6be32,var(--gold),#5a4fc0);animation:ledHue 10s linear infinite}
 .door:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 60px #0006,0 0 40px #9184d933}
@@ -53,7 +53,7 @@ h1{font:500 clamp(36px,6.4vw,68px)/1.06 Inter,sans-serif;letter-spacing:-.02em;m
 .link .row{display:flex;gap:12px;flex-wrap:wrap}
 .talk{text-align:center;padding:50px 0 60px}.talk h3{font:500 26px/1.2 Inter,sans-serif;margin:0 0 16px}
 footer{border-top:1px solid var(--ln);padding:30px 0;color:var(--mu);font-size:14px;text-align:center}
-@media(max-width:900px){.doors{grid-template-columns:1fr}.nav .l a:not(.btn){display:none}.hero{padding:56px 0 96px}.link{padding:22px}}
+@media(max-width:1180px){.nav .l a:not(.btn){display:none}}@media(max-width:900px){.doors{grid-template-columns:1fr}.hero{padding:56px 0 96px}.link{padding:22px}}
 .door{align-items:center;text-align:center}.door .tag{align-self:center}
 .door ul{justify-items:center}.door li{padding-left:0}.door li::before{position:static;margin-right:8px;vertical-align:1px}
 .link{flex-direction:column;text-align:center;justify-content:center}.link p{margin:0 auto}.link .row{justify-content:center}
@@ -67,9 +67,9 @@ footer{border-top:1px solid var(--ln);padding:30px 0;color:var(--mu);font-size:1
 .link::after{width:30%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.16) 50%,transparent 100%);animation-duration:5.2s}
 @keyframes varre{0%{left:-70%}55%,100%{left:140%}}
 @media(prefers-reduced-motion:reduce){.tag::after,.btn::after,.link::after{animation:none;display:none}}
-</style><link rel="stylesheet" href="home-mobile.css?v=2"></head><body>
+</style><link rel="stylesheet" href="home-mobile.css?v=3"></head><body>
 <div class="nav"><div class="wrap"><a href="index.html"><img src="assets/logo.png" alt="Lhart Design"></a>
-<div class="l"><a class="on" href="index.html">Início</a><a href="social.html">Social Media & Tráfego</a><a href="delivery.html">Apps de Delivery</a><a href="mesa.html">Pedido na Mesa</a><a href="vitrine.html">Game Commerce</a><div id="langsw"></div><a class="btn" id="navwa" href="#" style="padding:10px 20px;font-size:14px">Falar no WhatsApp</a></div></div></div>
+<div class="l"><a class="on" href="index.html">Início</a><a href="social.html">Social Media & Tráfego</a><a href="delivery.html">Apps de Delivery</a><a href="mesa.html">Pedido na Mesa</a><a href="oficina.html">Lava-rápido e Oficina</a><a href="vitrine.html">Game Commerce</a><div id="langsw"></div><a class="btn" id="navwa" href="#" style="padding:10px 20px;font-size:14px">Falar no WhatsApp</a></div></div></div>
 
 <div class="hero"><div class="fx" aria-hidden="true"><i class="d1"></i><i class="d2"></i></div><div class="led" aria-hidden="true"><div class="glow"></div><div class="line"></div></div><div class="wrap">
 <img class="herologo" src="assets/logo.png" alt="Lhart Design">
@@ -95,6 +95,12 @@ footer{border-top:1px solid var(--ln);padding:30px 0;color:var(--mu);font-size:1
 <p>Sua loja de jogos vendendo e entregando sozinha, dia e noite: itens, moedas e contas (RMT), com bots de Discord que recebem o pedido e avisam a equipe.</p>
 <ul><li>26 estilos de loja</li><li>Bots de Discord e ShotCaller</li><li>Venda e entrega automáticas</li><li>Aviso de cada venda no celular</li></ul>
 <span class="btn">Quero minha loja →</span></a>
+
+<a class="door" href="oficina.html"><i class="ic" aria-hidden="true">🚗</i><span class="tag">Para lava-rápido e oficina</span>
+<h2>App para Lava-rápido e Oficina</h2>
+<p>O cliente marca pelo celular, acompanha o carro e é lembrado da próxima visita. Você cuida da agenda sem perder mensagem.</p>
+<ul><li>Agenda sem dois carros no mesmo horário</li><li>Orçamento aprovado pelo celular</li><li>Aviso de carro pronto no WhatsApp</li><li>Cartão fidelidade e histórico do carro</li></ul>
+<span class="btn">Quero para a minha loja →</span></a>
 </div>
 
 <div class="link"><div><h3>Tem restaurante?</h3><p>Trazemos o cliente com foto, vídeo e anúncios, e ele já pede direto no seu app. Mais pedidos, sem pagar comissão.</p></div>

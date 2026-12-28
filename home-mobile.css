@@ -24,12 +24,14 @@
   .doors .door:nth-child(1){--foto:url(assets/home-social.jpg)}
   .doors .door:nth-child(2){--foto:url(assets/home-delivery.jpg)}
   .doors .door:nth-child(3){--foto:url(assets/home-game.jpg)}
+  .doors .door:nth-child(4){--foto:url(assets/home-oficina.jpg)}
   .doors .door{background-image:linear-gradient(90deg,#161826 0%,rgba(22,24,38,.94) 42%,rgba(22,24,38,.55) 72%,rgba(22,24,38,.28) 100%),var(--foto)}
   .door h2,.door p,.door .tag{text-shadow:0 1px 12px #000a}
   .door p{color:#d4d6e6!important}
   .doors .door:nth-child(1){--g:linear-gradient(135deg,#ff8a5b,#d6479b);--g1:#d6479b}
   .doors .door:nth-child(2){--g:linear-gradient(135deg,#2fd3a6,#6e5fd6);--g1:#2fd3a6}
   .doors .door:nth-child(3){--g:linear-gradient(135deg,#8a7be6,#2f7ae5);--g1:#2f7ae5}
+  .doors .door:nth-child(4){--g:linear-gradient(135deg,#ff7a3d,#c22f0c);--g1:#c22f0c}
   .door .tag{grid-column:2!important;justify-self:start!important;align-self:end!important;margin:0!important;padding:0!important;border:0!important;background:none!important;font-size:11px!important;letter-spacing:.05em!important;text-transform:uppercase;color:#b5abfc!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;box-shadow:none!important}
   .door .tag::after{display:none!important}
   .door h2{grid-column:2;margin:1px 0 0!important;font-size:20px!important;line-height:1.15!important}

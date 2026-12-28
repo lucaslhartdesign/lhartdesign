@@ -36,5 +36,14 @@ LH.add([
   ['Quer saber quantos clientes podemos trazer para você?', 'Want to know how many customers we can bring you?', '¿Quieres saber cuántos clientes podemos traerte?'],
   ['Falar com o Lucas no WhatsApp', 'Chat with Lucas on WhatsApp', 'Hablar con Lucas por WhatsApp'],
   ['© 2026 Lhart Design', '© 2026 Lhart Design', '© 2026 Lhart Design'],
-  ['Oi! Vim pelo site da Lhart Design e quero saber mais.', 'Hi! I came from the Lhart Design website and would like to know more.', '¡Hola! Vengo del sitio de Lhart Design y quiero saber más.']
+  ['Oi! Vim pelo site da Lhart Design e quero saber mais.', 'Hi! I came from the Lhart Design website and would like to know more.', '¡Hola! Vengo del sitio de Lhart Design y quiero saber más.'],
+  ['Lava-rápido e Oficina', 'Car wash & Garage', 'Lavado y Taller'],
+  ['Para lava-rápido e oficina', 'For car washes and garages', 'Para lavados y talleres'],
+  ['App para Lava-rápido e Oficina', 'App for Car Washes & Garages', 'App para Lavados y Talleres'],
+  ['O cliente marca pelo celular, acompanha o carro e é lembrado da próxima visita. Você cuida da agenda sem perder mensagem.', 'Customers book on their phone, follow their car and get reminded of the next visit. You run the schedule without losing a message.', 'El cliente reserva desde el celular, sigue su auto y recibe el recordatorio de la próxima visita. Tú llevas la agenda sin perder mensajes.'],
+  ['Agenda sem dois carros no mesmo horário', 'A schedule that never double-books', 'Agenda sin dos autos a la misma hora'],
+  ['Orçamento aprovado pelo celular', 'Quotes approved on the phone', 'Presupuesto aprobado desde el celular'],
+  ['Aviso de carro pronto no WhatsApp', 'Car-ready message on WhatsApp', 'Aviso de auto listo por WhatsApp'],
+  ['Cartão fidelidade e histórico do carro', 'Loyalty card and car history', 'Tarjeta de fidelidad e historial del auto'],
+  ['Quero para a minha loja →', 'I want it for my shop →', 'Lo quiero para mi negocio →']
 ]);
